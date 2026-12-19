@@ -2,7 +2,6 @@ import {
   ArrowUpRight,
   Check,
   Copy,
-  Download,
   ExternalLink,
   Monitor,
   RefreshCw,
@@ -21,7 +20,7 @@ interface ProjectModalProps {
   onClose: () => void;
 }
 
-type ModalTab = 'overview' | 'preview' | 'run' | 'readme';
+type ModalTab = 'overview' | 'preview' | 'run';
 
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
   const [activeTab, setActiveTab] = useState<ModalTab>('overview');
@@ -70,21 +69,10 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
     }
   };
 
-  const handleDownloadReadme = () => {
-    const blob = new Blob([enrichment.readmeTemplate], { type: 'text/markdown;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `README-${project.repoName}.md`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
   const tabs: { id: ModalTab; label: string }[] = [
     { id: 'overview', label: 'Overview & Architecture' },
     { id: 'preview', label: 'Live Preview' },
     { id: 'run', label: 'Run Locally' },
-    { id: 'readme', label: 'README & Hygiene' },
   ];
 
   return (
@@ -403,62 +391,6 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     </div>
                   );
                 })}
-              </div>
-            </div>
-          )}
-
-          {activeTab === 'readme' && (
-            <div className="space-y-6">
-              <div>
-                <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white mb-2">
-                  Repository Hygiene Recommendations
-                </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">
-                  Based on a read-only check of <span className="font-mono">{project.repoName}</span>. None of your repositories were modified automatically.
-                </p>
-                <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-300">
-                  {enrichment.hygieneNotes.map((note, idx) => (
-                    <li key={idx} className="flex items-start gap-3">
-                      <span className="font-mono text-xs text-[#1D4ED8] dark:text-[#60A5FA] mt-0.5 tabular-nums shrink-0">
-                        0{idx + 1}.
-                      </span>
-                      <span className="leading-relaxed">{note}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-                <div className="px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-                  <span className="font-mono text-xs text-slate-600 dark:text-slate-400">
-                    README.md ({project.repoName})
-                  </span>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => handleCopy('readme-md', enrichment.readmeTemplate)}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-md cursor-pointer"
-                    >
-                      {copiedId === 'readme-md' ? (
-                        <Check className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#60A5FA]" />
-                      ) : (
-                        <Copy className="w-3.5 h-3.5" />
-                      )}
-                      {copiedId === 'readme-md' ? 'Copied' : 'Copy Markdown'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleDownloadReadme}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-white bg-slate-900 dark:bg-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 rounded-md cursor-pointer"
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      Download
-                    </button>
-                  </div>
-                </div>
-                <pre className="p-4 text-xs font-mono text-slate-800 dark:text-slate-200 bg-white dark:bg-[#0B1120] overflow-x-auto leading-relaxed max-h-[360px] overflow-y-auto whitespace-pre-wrap">
-                  {enrichment.readmeTemplate}
-                </pre>
               </div>
             </div>
           )}

@@ -16,7 +16,11 @@ export const DEFAULT_PORTFOLIO: PortfolioState = {
     email: 'admasubiniyam96@gmail.com',
     githubUsername: 'bini576',
     linkedinUrl: 'https://linkedin.com/in/biniyam-ademasu',
-    portfolioUrl: 'https://bini576.github.io',
+    instagramUrl: 'https://www.instagram.com/bini.am_03',
+    telegramUrl: 'https://t.me/Bini7141',
+    facebookUrl: 'https://www.facebook.com/biniyam.admasu.9693',
+    whatsappUrl: 'https://wa.me/251916545839',
+    portfolioUrl: 'https://biniyam-portfolio-tgmc.vercel.app',
     availabilityNote: 'Open to Cybersecurity, Security Engineering, and Full-Stack roles',
     focusAreas: [
       'Network defense, VLAN segmentation, and campus infrastructure hardening',

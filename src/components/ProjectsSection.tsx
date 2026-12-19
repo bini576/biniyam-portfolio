@@ -29,40 +29,42 @@ export function ProjectsSection({ projects, onSelectProject }: ProjectsSectionPr
   return (
     <section id="projects" className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] no-print">
       <div className="max-w-6xl mx-auto px-6 py-20">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="mb-10 space-y-6">
           <div>
             <h2 className="font-display text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
               Selected Projects
             </h2>
-            <p className="mt-2.5 text-base text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
-              Practical cybersecurity engineering work spanning vulnerability platforms, machine learning intrusion detection, network segmentation, and applied cryptography. Select any project for architecture diagrams, live previews, run commands, and README kits.
+            <p className="mt-2.5 text-base text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
+              Practical cybersecurity engineering work spanning vulnerability platforms, machine learning intrusion detection, network segmentation, and applied cryptography. Select any project for architecture diagrams, live previews, and setup commands.
             </p>
           </div>
 
-          <div
-            className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-lg self-start md:self-auto"
-            role="tablist"
-            aria-label="Filter projects by discipline"
-          >
-            {categories.map((category) => {
-              const active = activeCategory === category;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setActiveCategory(category)}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
-                    active
-                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                  }`}
-                >
-                  {category}
-                </button>
-              );
-            })}
+          <div className="overflow-x-auto pb-1">
+            <div
+              className="inline-flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-lg whitespace-nowrap"
+              role="tablist"
+              aria-label="Filter projects by discipline"
+            >
+              {categories.map((category) => {
+                const active = activeCategory === category;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setActiveCategory(category)}
+                    className={`px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+                      active
+                        ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    }`}
+                  >
+                    {category}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 

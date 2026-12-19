@@ -3,17 +3,16 @@ import { useState } from 'react';
 
 interface NavbarProps {
   brand: string;
-  onOpenEditor: () => void;
 }
 
 const NAV_LINKS = [
   { label: 'Projects', href: '#projects' },
   { label: 'Repositories', href: '#repositories' },
   { label: 'Experience', href: '#experience' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Credentials', href: '#credentials' },
 ];
 
-export function Navbar({ brand, onOpenEditor }: NavbarProps) {
+export function Navbar({ brand }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -39,13 +38,12 @@ export function Navbar({ brand, onOpenEditor }: NavbarProps) {
         </nav>
 
         <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={onOpenEditor}
-            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B1120]"
+          <a
+            href="#contact"
+            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B1120]"
           >
-            Edit Portfolio
-          </button>
+            Get in Touch
+          </a>
 
           <button
             type="button"
@@ -71,16 +69,13 @@ export function Navbar({ brand, onOpenEditor }: NavbarProps) {
               {link.label}
             </a>
           ))}
-          <button
-            type="button"
-            onClick={() => {
-              setMobileOpen(false);
-              onOpenEditor();
-            }}
-            className="mt-2 w-full py-2.5 px-4 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors cursor-pointer"
+          <a
+            href="#contact"
+            onClick={() => setMobileOpen(false)}
+            className="mt-2 block w-full text-center py-2.5 px-4 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors"
           >
-            Edit Portfolio
-          </button>
+            Get in Touch
+          </a>
         </div>
       )}
     </header>

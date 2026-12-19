@@ -112,7 +112,7 @@ export function ExperienceSection({
           </div>
         </div>
 
-        <div>
+        <div id="credentials" className="scroll-mt-20">
           <h2 className="font-display text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
             Certifications &amp; Simulations
           </h2>

@@ -43,6 +43,10 @@ export interface ProfileData {
   email: string;
   githubUsername: string;
   linkedinUrl: string;
+  instagramUrl?: string;
+  telegramUrl?: string;
+  facebookUrl?: string;
+  whatsappUrl?: string;
   portfolioUrl: string;
   availabilityNote: string;
   focusAreas: string[];

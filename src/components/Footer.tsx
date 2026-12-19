@@ -5,8 +5,6 @@ interface FooterProps {
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
   onOpenResume: () => void;
-  onOpenEditor: () => void;
-  onOpenVercelGuide: () => void;
 }
 
 export function Footer({
@@ -14,8 +12,6 @@ export function Footer({
   theme,
   onToggleTheme,
   onOpenResume,
-  onOpenEditor,
-  onOpenVercelGuide,
 }: FooterProps) {
   const year = new Date().getFullYear();
 
@@ -43,26 +39,32 @@ export function Footer({
           >
             LinkedIn
           </a>
+          {profile.telegramUrl && (
+            <a
+              href={profile.telegramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-slate-900 dark:hover:text-white transition-colors"
+            >
+              Telegram
+            </a>
+          )}
+          {profile.whatsappUrl && (
+            <a
+              href={profile.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-slate-900 dark:hover:text-white transition-colors"
+            >
+              WhatsApp
+            </a>
+          )}
           <button
             type="button"
             onClick={onOpenResume}
             className="hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
           >
             Resume / CV
-          </button>
-          <button
-            type="button"
-            onClick={onOpenEditor}
-            className="hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
-          >
-            Edit Portfolio
-          </button>
-          <button
-            type="button"
-            onClick={onOpenVercelGuide}
-            className="hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] transition-colors cursor-pointer"
-          >
-            Vercel Guide
           </button>
           <button
             type="button"

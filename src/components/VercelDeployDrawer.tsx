@@ -12,7 +12,7 @@ const VERCEL_CONFIG = `{
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "installCommand": "npm install",
+  "installCommand": "npm install --legacy-peer-deps",
   "rewrites": [
     {
       "source": "/((?!api/|assets/|src/assets/).*)",

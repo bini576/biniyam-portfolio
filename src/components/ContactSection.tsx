@@ -88,26 +88,70 @@ export function ContactSection({ profile }: ContactSectionProps) {
               </div>
 
               <div>
-                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Profiles</p>
-                <div className="mt-2 flex flex-wrap items-center gap-5 text-sm font-medium">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Profiles &amp; Messaging</p>
+                <div className="mt-2.5 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm font-medium max-w-xs">
                   <a
                     href={profile.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-slate-900 dark:text-white hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] transition-colors"
+                    className="inline-flex items-center gap-1 text-slate-900 dark:text-white hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] transition-colors whitespace-nowrap"
                   >
                     LinkedIn
-                    <ArrowUpRight className="w-4 h-4" />
+                    <ArrowUpRight className="w-4 h-4 shrink-0" />
                   </a>
                   <a
                     href={`https://github.com/${profile.githubUsername}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-slate-900 dark:text-white hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] transition-colors"
+                    className="inline-flex items-center gap-1 text-slate-900 dark:text-white hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] transition-colors whitespace-nowrap"
                   >
                     GitHub
-                    <ArrowUpRight className="w-4 h-4" />
+                    <ArrowUpRight className="w-4 h-4 shrink-0" />
                   </a>
+                  {profile.telegramUrl && (
+                    <a
+                      href={profile.telegramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-slate-900 dark:text-white hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] transition-colors whitespace-nowrap"
+                    >
+                      Telegram
+                      <ArrowUpRight className="w-4 h-4 shrink-0" />
+                    </a>
+                  )}
+                  {profile.whatsappUrl && (
+                    <a
+                      href={profile.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-slate-900 dark:text-white hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] transition-colors whitespace-nowrap"
+                    >
+                      WhatsApp
+                      <ArrowUpRight className="w-4 h-4 shrink-0" />
+                    </a>
+                  )}
+                  {profile.instagramUrl && (
+                    <a
+                      href={profile.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-slate-900 dark:text-white hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] transition-colors whitespace-nowrap"
+                    >
+                      Instagram
+                      <ArrowUpRight className="w-4 h-4 shrink-0" />
+                    </a>
+                  )}
+                  {profile.facebookUrl && (
+                    <a
+                      href={profile.facebookUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-slate-900 dark:text-white hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] transition-colors whitespace-nowrap"
+                    >
+                      Facebook
+                      <ArrowUpRight className="w-4 h-4 shrink-0" />
+                    </a>
+                  )}
                 </div>
               </div>
 

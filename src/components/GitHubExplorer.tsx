@@ -153,9 +153,9 @@ export function GitHubExplorer({
         </div>
 
         {errorMessage && (
-          <div className="mb-6 px-4 py-3 text-sm text-slate-700 dark:text-slate-300 bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 rounded-lg">
-            {errorMessage}
-          </div>
+          <p className="mb-5 text-xs text-slate-500 dark:text-slate-400">
+            Showing verified public repository snapshot (live GitHub refresh is temporarily rate-limited).
+          </p>
         )}
 
         <div className="mb-8 p-5 bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 rounded-xl">

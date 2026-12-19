@@ -5,44 +5,14 @@ import { Footer } from './components/Footer';
 import { GitHubExplorer } from './components/GitHubExplorer';
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
-import { PortfolioEditorDrawer } from './components/PortfolioEditorDrawer';
 import { ProjectModal } from './components/ProjectModal';
 import { ProjectsSection } from './components/ProjectsSection';
 import { ResumeModal } from './components/ResumeModal';
-import { VercelDeployDrawer } from './components/VercelDeployDrawer';
 import { DEFAULT_PORTFOLIO } from './data/defaultPortfolio';
 import { useGitHubRepos } from './hooks/useGitHubRepos';
-import type { CuratedProject, PortfolioState } from './types/portfolio';
+import type { CuratedProject } from './types/portfolio';
 
-const STORAGE_KEY = 'biniyam_portfolio_state_v1';
 const THEME_KEY = 'biniyam_portfolio_theme_v1';
-
-function loadInitialState(): PortfolioState {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) {
-      return DEFAULT_PORTFOLIO;
-    }
-    const parsed = JSON.parse(raw) as Partial<PortfolioState>;
-    if (!parsed.profile || !Array.isArray(parsed.projects)) {
-      return DEFAULT_PORTFOLIO;
-    }
-    return {
-      profile: { ...DEFAULT_PORTFOLIO.profile, ...parsed.profile },
-      projects: parsed.projects,
-      experience: Array.isArray(parsed.experience) ? parsed.experience : DEFAULT_PORTFOLIO.experience,
-      certifications: Array.isArray(parsed.certifications)
-        ? parsed.certifications
-        : DEFAULT_PORTFOLIO.certifications,
-      skillGroups: Array.isArray(parsed.skillGroups) ? parsed.skillGroups : DEFAULT_PORTFOLIO.skillGroups,
-      hiddenRepoNames: Array.isArray(parsed.hiddenRepoNames)
-        ? parsed.hiddenRepoNames
-        : DEFAULT_PORTFOLIO.hiddenRepoNames,
-    };
-  } catch {
-    return DEFAULT_PORTFOLIO;
-  }
-}
 
 function loadInitialTheme(): 'light' | 'dark' {
   try {
@@ -57,11 +27,9 @@ function loadInitialTheme(): 'light' | 'dark' {
 }
 
 export default function App() {
-  const [portfolio, setPortfolio] = useState<PortfolioState>(loadInitialState);
+  const portfolio = DEFAULT_PORTFOLIO;
   const [theme, setTheme] = useState<'light' | 'dark'>(loadInitialTheme);
   const [selectedProject, setSelectedProject] = useState<CuratedProject | null>(null);
-  const [editorOpen, setEditorOpen] = useState(false);
-  const [vercelOpen, setVercelOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
 
   const { repos, userSummary, status, lastSyncedAt, errorMessage, refresh } = useGitHubRepos(
@@ -76,14 +44,6 @@ export default function App() {
       // Ignore storage errors
     }
   }, [theme]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolio));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [portfolio]);
 
   const totalStars = useMemo(
     () => repos.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0),
@@ -104,18 +64,9 @@ export default function App() {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
-  const handleReset = () => {
-    setPortfolio(DEFAULT_PORTFOLIO);
-    try {
-      localStorage.removeItem(STORAGE_KEY);
-    } catch {
-      // Ignore storage errors
-    }
-  };
-
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] dark:bg-[#0B1120] text-[#0F172A] dark:text-[#E2E8F0]">
-      <Navbar brand={portfolio.profile.shortBrand} onOpenEditor={() => setEditorOpen(true)} />
+      <Navbar brand={portfolio.profile.shortBrand} />
 
       <main className="flex-1">
         <HeroSection
@@ -127,7 +78,6 @@ export default function App() {
           theme={theme}
           onToggleTheme={handleToggleTheme}
           onOpenResume={() => setResumeOpen(true)}
-          onOpenVercelGuide={() => setVercelOpen(true)}
         />
 
         <ProjectsSection
@@ -160,8 +110,6 @@ export default function App() {
         theme={theme}
         onToggleTheme={handleToggleTheme}
         onOpenResume={() => setResumeOpen(true)}
-        onOpenEditor={() => setEditorOpen(true)}
-        onOpenVercelGuide={() => setVercelOpen(true)}
       />
 
       <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
@@ -170,24 +118,6 @@ export default function App() {
         open={resumeOpen}
         portfolio={portfolio}
         onClose={() => setResumeOpen(false)}
-      />
-
-      <PortfolioEditorDrawer
-        open={editorOpen}
-        state={portfolio}
-        onClose={() => setEditorOpen(false)}
-        onChange={setPortfolio}
-        onReset={handleReset}
-        onOpenVercelGuide={() => {
-          setEditorOpen(false);
-          setVercelOpen(true);
-        }}
-      />
-
-      <VercelDeployDrawer
-        open={vercelOpen}
-        githubUsername={portfolio.profile.githubUsername}
-        onClose={() => setVercelOpen(false)}
       />
     </div>
   );

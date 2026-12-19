@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowUpRight, FileText, Moon, Sun } from 'lucide-react';
+import { ArrowDownRight, FileText, Moon, Sun } from 'lucide-react';
 import { HERO_IMAGE_URL } from '../data/defaultPortfolio';
 import type { ProfileData } from '../types/portfolio';
 import { ImageWithFallback } from './ImageWithFallback';
@@ -12,7 +12,6 @@ interface HeroSectionProps {
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
   onOpenResume: () => void;
-  onOpenVercelGuide: () => void;
 }
 
 export function HeroSection({
@@ -24,7 +23,6 @@ export function HeroSection({
   theme,
   onToggleTheme,
   onOpenResume,
-  onOpenVercelGuide,
 }: HeroSectionProps) {
   const metrics = [
     { label: 'Public Repositories', value: String(publicRepoCount), note: `github.com/${profile.githubUsername}` },
@@ -65,14 +63,6 @@ export function HeroSection({
               >
                 <FileText className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                 Resume / CV
-              </button>
-              <button
-                type="button"
-                onClick={onOpenVercelGuide}
-                className="inline-flex items-center gap-1 py-2 px-1 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] underline underline-offset-4 decoration-slate-300 dark:decoration-slate-700 hover:decoration-[#1D4ED8] dark:hover:decoration-[#60A5FA] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                Deploy to Vercel
-                <ArrowUpRight className="w-4 h-4" />
               </button>
             </div>
 
