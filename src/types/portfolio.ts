@@ -6,6 +6,7 @@ export type ArchitectureType =
   | 'phishing'
   | 'key-logger'
   | 'soldier-system'
+  | 'ye-bet-lij'
   | 'generic';
 
 export interface ScopeMetric {
@@ -56,7 +57,14 @@ export interface CuratedProject {
   id: string;
   repoName: string;
   title: string;
-  category: 'Platform' | 'Machine Learning' | 'Network Security' | 'Cryptography' | 'Awareness' | 'Systems';
+  category:
+    | 'Platform'
+    | 'Mobile Security'
+    | 'Machine Learning'
+    | 'Network Security'
+    | 'Cryptography'
+    | 'Awareness'
+    | 'Systems';
   year: string;
   summary: string;
   challenge: string;

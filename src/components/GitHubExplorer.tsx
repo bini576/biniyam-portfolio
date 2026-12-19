@@ -16,6 +16,8 @@ type SortOption = 'updated' | 'stars' | 'name';
 
 const LANG_COLORS: Record<string, string> = {
   JavaScript: 'bg-[#1D4ED8] dark:bg-[#3B82F6]',
+  TypeScript: 'bg-[#2563EB] dark:bg-blue-500',
+  Kotlin: 'bg-[#0E7490] dark:bg-cyan-400',
   Python: 'bg-[#0F172A] dark:bg-slate-200',
   Java: 'bg-[#3B82F6] dark:bg-blue-400',
   'C++': 'bg-[#475569] dark:bg-slate-400',
@@ -25,6 +27,7 @@ const LANG_COLORS: Record<string, string> = {
 };
 
 const CLEAN_TITLES: Record<string, string> = {
+  'ye-bet-lij': 'Ye bet lij (የ ቤት ልጅ)',
   'Secure-compuse-network-design': 'Secure Campus Network Design',
   'phishing-awaireness-project': 'Phishing Awareness Project',
   'AI-based-intrusion-detection-System': 'AI-Based Intrusion Detection System',

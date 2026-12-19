@@ -31,6 +31,29 @@ export const DEFAULT_PORTFOLIO: PortfolioState = {
   },
   projects: [
     {
+      id: 'ye-bet-lij',
+      repoName: 'ye-bet-lij',
+      title: 'Ye bet lij (የ ቤት ልጅ)',
+      category: 'Mobile Security',
+      year: '2026',
+      summary:
+        'Offline-first Android parental control app built for Ethiopian families with Kotlin and Jetpack Compose, featuring 4-language runtime switching, app limits, schedules, VPN detection, and biometric + hashed PIN security.',
+      challenge:
+        'Most parental control tools require paid cloud subscriptions, constant internet access, and English-only interfaces that fail to serve Ethiopian households or protect sensitive usage data locally.',
+      solution:
+        'Engineered a fully on-device Material 3 Android app backed by Room and DataStore, integrating real Android AppOpsManager/PackageManager checks, adult-domain filtering, BiometricPrompt, and salted PBKDF2-hashed PIN verification with Auto Backup disabled.',
+      outcomes: [
+        'Instant 4-language runtime switching (English, Amharic, Afaan Oromo, and Tigrigna)',
+        'Hardened parent access with BiometricPrompt, salted PBKDF2 PIN hashing, and constant-time comparison',
+        'Live app scanning, VPN bypass detection, per-app limits, schedules, and custom website blocklist',
+      ],
+      techStack: ['Kotlin', 'Jetpack Compose', 'Room', 'DataStore', 'PBKDF2'],
+      repoUrl: 'https://github.com/bini576/ye-bet-lij',
+      imageUrl: '/src/assets/images/project_ye_bet_lij_1797708047753.jpg',
+      imageAlt: 'Minimalist smartphone displaying geometric balance rings beside an aluminum shield block',
+      featured: true,
+    },
+    {
       id: 'antcrowd',
       repoName: 'antcrowd101',
       title: 'AntCrowd Security Platform',
@@ -305,8 +328,8 @@ export const DEFAULT_PORTFOLIO: PortfolioState = {
   skillGroups: [
     {
       id: 'languages',
-      label: 'Languages & Web',
-      items: ['Python', 'Go', 'Java', 'JavaScript', 'C++', 'HTML5', 'CSS3'],
+      label: 'Languages & Frameworks',
+      items: ['Python', 'Kotlin', 'Go', 'Java', 'JavaScript', 'C++', 'Jetpack Compose', 'HTML5', 'CSS3'],
     },
     {
       id: 'security',
@@ -316,10 +339,10 @@ export const DEFAULT_PORTFOLIO: PortfolioState = {
     {
       id: 'tools',
       label: 'Engineering & Operations',
-      items: ['Docker', 'Git', 'Linux', 'Jupyter Notebook', 'VS Code'],
+      items: ['Docker', 'Git', 'Linux', 'Room / DataStore', 'Jupyter Notebook', 'VS Code'],
     },
   ],
-  hiddenRepoNames: ['bini576', 'bini576.github.io'],
+  hiddenRepoNames: ['bini576', 'bini576.github.io', 'biniyam-portfolio'],
 };
 
 /**
@@ -328,6 +351,44 @@ export const DEFAULT_PORTFOLIO: PortfolioState = {
  * Private repositories are never fetched, stored, or displayed.
  */
 export const FALLBACK_PUBLIC_REPOS: GitHubRepo[] = [
+  {
+    id: 1011,
+    name: 'ye-bet-lij',
+    full_name: 'bini576/ye-bet-lij',
+    description:
+      'Ye bet lij / የ ቤት ልጅ — Offline-first Android parental control app built with Kotlin & Jetpack Compose, featuring 4 Ethiopian languages, app limits, schedules, and biometric + hashed PIN security.',
+    html_url: 'https://github.com/bini576/ye-bet-lij',
+    homepage: null,
+    language: 'Kotlin',
+    stargazers_count: 0,
+    forks_count: 0,
+    watchers_count: 0,
+    open_issues_count: 0,
+    pushed_at: '2026-12-19T19:13:42Z',
+    created_at: '2026-12-19T19:00:00Z',
+    has_pages: false,
+    topics: ['android', 'kotlin', 'jetpack-compose', 'security', 'offline-first'],
+    private: false,
+  },
+  {
+    id: 1012,
+    name: 'biniyam-portfolio',
+    full_name: 'bini576/biniyam-portfolio',
+    description:
+      'Personal cybersecurity & security engineering portfolio built with React, TypeScript, Vite, and Tailwind CSS.',
+    html_url: 'https://github.com/bini576/biniyam-portfolio',
+    homepage: 'https://biniyam-portfolio-psi.vercel.app',
+    language: 'TypeScript',
+    stargazers_count: 0,
+    forks_count: 0,
+    watchers_count: 0,
+    open_issues_count: 0,
+    pushed_at: '2026-12-19T18:42:29Z',
+    created_at: '2026-12-19T18:40:00Z',
+    has_pages: false,
+    topics: ['portfolio', 'react', 'typescript'],
+    private: false,
+  },
   {
     id: 1001,
     name: 'antcrowd101',

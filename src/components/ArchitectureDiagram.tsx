@@ -21,6 +21,26 @@ interface EdgeSpec {
 }
 
 const DIAGRAMS: Record<ArchitectureType, { viewBox: string; caption: string; nodes: NodeSpec[]; edges: EdgeSpec[] }> = {
+  'ye-bet-lij': {
+    viewBox: '0 0 720 220',
+    caption: 'Offline-first Android architecture combining Jetpack Compose UI, local Room/DataStore storage, Android system APIs, and Biometric + PBKDF2 security.',
+    nodes: [
+      { x: 20, y: 74, w: 144, h: 72, label: 'Compose UI', sub: '4 Languages · M3', accent: true },
+      { x: 204, y: 24, w: 148, h: 64, label: 'Parent Security', sub: 'Biometric + PBKDF2', accent: true },
+      { x: 204, y: 132, w: 148, h: 64, label: 'StateFlow Layer', sub: 'Limits & Schedules' },
+      { x: 394, y: 24, w: 144, h: 64, label: 'Room & DataStore', sub: 'Offline-First Storage' },
+      { x: 394, y: 132, w: 144, h: 64, label: 'Domain Shield', sub: '18+ & Blocklist' },
+      { x: 576, y: 66, w: 124, h: 88, label: 'Android APIs', sub: 'AppOps · VPN Scan', accent: true },
+    ],
+    edges: [
+      { from: [164, 96], to: [204, 56] },
+      { from: [164, 124], to: [204, 164] },
+      { from: [352, 56], to: [394, 56] },
+      { from: [352, 164], to: [394, 164] },
+      { from: [538, 56], to: [576, 92] },
+      { from: [538, 164], to: [576, 128] },
+    ],
+  },
   antcrowd: {
     viewBox: '0 0 720 220',
     caption: 'Modular crowdsourced penetration testing architecture (frontend, services, shared contracts, and Docker stack).',

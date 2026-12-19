@@ -10,7 +10,7 @@ interface GitHubUserSummary {
 }
 
 const DEFAULT_USER_SUMMARY: GitHubUserSummary = {
-  public_repos: 10,
+  public_repos: 12,
   followers: 3,
   following: 4,
   avatar_url: '',

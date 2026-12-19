@@ -70,41 +70,48 @@ export function ProjectsSection({ projects, onSelectProject }: ProjectsSectionPr
 
         {featured.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {featured.map((project) => (
-              <article
-                key={project.id}
-                className="group flex flex-col border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden bg-white dark:bg-[#0B1120] hover:border-slate-300 dark:hover:border-slate-700 transition-colors"
-              >
-                <button
-                  type="button"
-                  onClick={() => onSelectProject(project)}
-                  className="block w-full aspect-[4/3] overflow-hidden bg-slate-100 dark:bg-slate-800 cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1D4ED8]"
-                  aria-label={`Open case study for ${project.title}`}
+            {featured.map((project, index) => {
+              const isSpotlight = index === 0 && featured.length > 1 && featured.length % 2 === 1;
+              return (
+                <article
+                  key={project.id}
+                  className={`group border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden bg-white dark:bg-[#0B1120] hover:border-slate-300 dark:hover:border-slate-700 transition-colors ${
+                    isSpotlight ? 'md:col-span-2 grid grid-cols-1 md:grid-cols-12 items-stretch' : 'flex flex-col'
+                  }`}
                 >
-                  <ImageWithFallback
-                    src={project.imageUrl}
-                    alt={project.imageAlt || project.title}
-                    title={project.title}
-                    className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
-                  />
-                </button>
-
-                <div className="flex flex-col flex-1 p-6">
-                  <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                    <span>{project.category}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="font-mono tabular-nums">{project.year}</span>
-                  </div>
-
                   <button
                     type="button"
                     onClick={() => onSelectProject(project)}
-                    className="mt-2 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] rounded-sm"
+                    className={`block w-full overflow-hidden bg-slate-100 dark:bg-slate-800 cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1D4ED8] ${
+                      isSpotlight ? 'md:col-span-6 aspect-[4/3] md:aspect-auto md:h-full' : 'aspect-[4/3]'
+                    }`}
+                    aria-label={`Open case study for ${project.title}`}
                   >
-                    <h3 className="font-display text-xl font-semibold tracking-tight text-slate-900 dark:text-white group-hover:text-[#1D4ED8] dark:group-hover:text-[#60A5FA] transition-colors">
-                      {project.title}
-                    </h3>
+                    <ImageWithFallback
+                      src={project.imageUrl}
+                      alt={project.imageAlt || project.title}
+                      title={project.title}
+                      className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+                    />
                   </button>
+
+                  <div className={`flex flex-col flex-1 p-6 ${isSpotlight ? 'md:col-span-6 md:p-8 justify-between' : ''}`}>
+                    <div className="flex flex-col flex-1">
+                    <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                      <span>{project.category}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="font-mono tabular-nums">{project.year}</span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => onSelectProject(project)}
+                      className="mt-2 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] rounded-sm"
+                    >
+                      <h3 className={`font-display font-semibold tracking-tight text-slate-900 dark:text-white group-hover:text-[#1D4ED8] dark:group-hover:text-[#60A5FA] transition-colors ${isSpotlight ? 'text-2xl' : 'text-xl'}`}>
+                        {project.title}
+                      </h3>
+                    </button>
 
                   <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300 flex-1">
                     {project.summary}
@@ -113,6 +120,7 @@ export function ProjectsSection({ projects, onSelectProject }: ProjectsSectionPr
                   <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
                     {project.techStack.join(' · ')}
                   </p>
+                  </div>
 
                   <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-4">
                     <button
@@ -148,7 +156,8 @@ export function ProjectsSection({ projects, onSelectProject }: ProjectsSectionPr
                   </div>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
         )}
 

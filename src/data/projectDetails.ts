@@ -1,6 +1,46 @@
 import type { CuratedProject, ProjectEnrichment } from '../types/portfolio';
 
 export const PROJECT_ENRICHMENTS: Record<string, ProjectEnrichment> = {
+  'ye-bet-lij': {
+    architectureType: 'ye-bet-lij',
+    scopeMetrics: [
+      { label: 'Platform', value: 'Android · Kotlin' },
+      { label: 'Languages', value: '4 (EN/AM/OM/TI)' },
+      { label: 'Storage', value: 'Room · DataStore' },
+      { label: 'Auth Security', value: 'Biometric · PBKDF2' },
+    ],
+    methodology: [
+      'Designed an adaptive Material 3 interface in Jetpack Compose with a child Bento dashboard and 5-tab parent control center supporting phones and tablets.',
+      'Implemented live 4-language runtime switching across English, Amharic (አማርኛ), Afaan Oromo, and Tigrigna with bundled Noto Sans Ethiopic typography and System/Light/Dark themes.',
+      'Integrated real Android PackageManager and AppOpsManager checks for installed app scanning, VPN bypass detection, per-app screen-time limits (0–180 min), schedules, and adult-domain filtering.',
+      'Hardened parent controls locally with BiometricPrompt and salted PBKDF2-hashed PIN verification (constant-time check, no hardcoded default PIN) while disabling Android Auto Backup and device extraction.',
+    ],
+    prerequisites: ['Android Studio (latest)', 'JDK 17+', 'Android SDK / Emulator or physical device'],
+    cliCommands: [
+      {
+        label: 'Clone repository',
+        command: 'git clone https://github.com/bini576/ye-bet-lij.git && cd ye-bet-lij',
+      },
+      {
+        label: 'Build debug APK via Gradle',
+        command: './gradlew assembleDebug',
+        note: 'Outputs debug APK under app/build/outputs/apk/debug/.',
+      },
+      {
+        label: 'Run unit tests',
+        command: './gradlew test',
+      },
+    ],
+    hygieneNotes: [
+      'Add emulator screenshots under docs/screenshots/ to replace the Coming soon placeholders in README.md.',
+      'Attach a signed release APK on GitHub Releases when ready for families to install directly.',
+    ],
+    readmeTemplate: `# Ye bet lij / የ ቤት ልጅ\n\nOffline-first Android parental control app built with Kotlin & Jetpack Compose.\n\n**Repository:** https://github.com/bini576/ye-bet-lij\n`,
+    embeddable: false,
+    embedNote:
+      'Ye bet lij is a native offline-first Android application built with Kotlin and Jetpack Compose. Visit the GitHub repository to explore the source code, architecture, and Gradle build instructions.',
+  },
+
   antcrowd101: {
     architectureType: 'antcrowd',
     scopeMetrics: [
