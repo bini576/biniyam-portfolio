@@ -87,8 +87,12 @@ export interface CertificationItem {
   title: string;
   issuer: string;
   year: string;
+  issuedDate?: string;
+  credentialId?: string;
   summary: string;
   skills: string[];
+  imageUrl?: string;
+  imageAlt?: string;
 }
 
 export interface SkillGroup {

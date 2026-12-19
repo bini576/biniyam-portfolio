@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { CertificateModal } from './components/CertificateModal';
 import { ContactSection } from './components/ContactSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { Footer } from './components/Footer';
@@ -10,7 +11,7 @@ import { ProjectsSection } from './components/ProjectsSection';
 import { ResumeModal } from './components/ResumeModal';
 import { DEFAULT_PORTFOLIO } from './data/defaultPortfolio';
 import { useGitHubRepos } from './hooks/useGitHubRepos';
-import type { CuratedProject } from './types/portfolio';
+import type { CertificationItem, CuratedProject } from './types/portfolio';
 
 const THEME_KEY = 'biniyam_portfolio_theme_v1';
 
@@ -30,6 +31,7 @@ export default function App() {
   const portfolio = DEFAULT_PORTFOLIO;
   const [theme, setTheme] = useState<'light' | 'dark'>(loadInitialTheme);
   const [selectedProject, setSelectedProject] = useState<CuratedProject | null>(null);
+  const [selectedCertificate, setSelectedCertificate] = useState<CertificationItem | null>(null);
   const [resumeOpen, setResumeOpen] = useState(false);
 
   const { repos, userSummary, status, lastSyncedAt, errorMessage, refresh } = useGitHubRepos(
@@ -100,6 +102,7 @@ export default function App() {
           certifications={portfolio.certifications}
           skillGroups={portfolio.skillGroups}
           focusAreas={portfolio.profile.focusAreas}
+          onSelectCertificate={(certificate) => setSelectedCertificate(certificate)}
         />
 
         <ContactSection profile={portfolio.profile} />
@@ -113,6 +116,11 @@ export default function App() {
       />
 
       <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+
+      <CertificateModal
+        certificate={selectedCertificate}
+        onClose={() => setSelectedCertificate(null)}
+      />
 
       <ResumeModal
         open={resumeOpen}

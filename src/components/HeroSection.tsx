@@ -27,7 +27,7 @@ export function HeroSection({
   const metrics = [
     { label: 'Public Repositories', value: String(publicRepoCount), note: `github.com/${profile.githubUsername}` },
     { label: 'Live Project Demos', value: String(liveDemoCount), note: 'GitHub Pages & Streamlit' },
-    { label: 'Industry Credentials', value: String(certificationCount), note: 'Forage & BDiT programs' },
+    { label: 'Industry Credentials', value: String(certificationCount), note: 'Forage, e-SHE, BDiT & Mesirat' },
     { label: 'GitHub Stars', value: String(totalStars), note: 'Across public repositories' },
   ];
 
