@@ -410,7 +410,7 @@ export const FALLBACK_PUBLIC_REPOS: GitHubRepo[] = [
     description:
       'Personal cybersecurity & security engineering portfolio built with React, TypeScript, Vite, and Tailwind CSS.',
     html_url: 'https://github.com/bini576/biniyam-portfolio',
-    homepage: 'https://biniyam-portfolio-psi.vercel.app',
+    homepage: 'https://biniyam-portfolio-tgmc.vercel.app',
     language: 'TypeScript',
     stargazers_count: 0,
     forks_count: 0,
