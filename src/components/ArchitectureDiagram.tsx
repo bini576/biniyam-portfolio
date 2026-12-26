@@ -43,15 +43,15 @@ const DIAGRAMS: Record<ArchitectureType, { viewBox: string; caption: string; nod
   },
   antcrowd: {
     viewBox: '0 0 720 236',
-    caption: 'Production free-tier architecture: Vercel edge rewrites preserve first-party HttpOnly cookies into 11 Render APIs backed by Neon Postgres, R2/Supabase S3, and Brevo SMTP.',
+    caption: 'Production free-tier architecture: Vercel edge rewrites preserve first-party HttpOnly cookies into 12 Render APIs backed by Neon Postgres, Backblaze B2 S3, and Brevo SMTP.',
     nodes: [
-      { x: 16, y: 78, w: 132, h: 80, label: 'Vercel Edge', sub: '3 SPAs · Rewrites', accent: true },
-      { x: 186, y: 26, w: 158, h: 64, label: 'Auth & Go APIs', sub: 'Node + 4 Go Services', accent: true },
+      { x: 16, y: 78, w: 132, h: 80, label: 'Vercel Edge', sub: '15 SPAs · Rewrites', accent: true },
+      { x: 186, y: 26, w: 158, h: 64, label: 'Auth & Go APIs', sub: 'Node + 5 Go Services', accent: true },
       { x: 186, y: 146, w: 158, h: 64, label: 'Python APIs', sub: '6 FastAPI Services' },
       { x: 388, y: 26, w: 142, h: 64, label: 'Introspection', sub: 'HttpOnly Cookie Auth' },
-      { x: 388, y: 146, w: 142, h: 64, label: 'Neon Postgres', sub: '11 Logical DBs · SSL', accent: true },
-      { x: 568, y: 26, w: 136, h: 64, label: 'Brevo SMTP', sub: '300 emails/day free' },
-      { x: 568, y: 146, w: 136, h: 64, label: 'R2 / Supabase S3', sub: 'vdp bucket · SSL' },
+      { x: 388, y: 146, w: 142, h: 64, label: 'Neon Postgres', sub: '12 Logical DBs · SSL', accent: true },
+      { x: 568, y: 26, w: 136, h: 64, label: 'Brevo SMTP', sub: 'Email Verification' },
+      { x: 568, y: 146, w: 136, h: 64, label: 'Backblaze B2 S3', sub: 'antcrowd-vdp · SSL' },
     ],
     edges: [
       { from: [148, 102], to: [186, 58] },

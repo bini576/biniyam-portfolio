@@ -45,55 +45,53 @@ export const PROJECT_ENRICHMENTS: Record<string, ProjectEnrichment> = {
     architectureType: 'cargolink',
     scopeMetrics: [
       { label: 'Applications', value: '3 apps' },
-      { label: 'Mobile Clients', value: '2 Android apps' },
-      { label: 'Backend', value: 'Firebase' },
-      { label: 'Visibility', value: 'Private repo' },
+      { label: 'Mobile Clients', value: '2 Kotlin apps' },
+      { label: 'Access Control', value: 'Role-Scoped' },
+      { label: 'Visibility', value: 'Private Startup' },
     ],
     methodology: [
-      'Separated the logistics marketplace into three purpose-built applications: Cargo Owner Android app, Driver Android app, and Admin web dashboard.',
-      'Designed shared Firebase authentication and real-time data workflows coordinating load posting, driver matching, and administrative oversight.',
-      'Kept source code private to protect operational logic, client configuration, and data privacy; public walkthrough screenshots and APK release are planned after security rules review.',
+      'Separated the marketplace architecture into a Cargo Owner Android app, a Driver Android app, and an Operations Web Admin portal.',
+      'Enforced strict role-based authentication and data-access boundaries separating shippers, drivers, and administrative staff.',
+      'Kept source code, internal schemas, and operational UI intentionally private to protect early startup intellectual property and user data.',
     ],
     prerequisites: [
-      'Private repository access (by request for technical interviews)',
-      'Android Studio for Cargo Owner & Driver mobile apps',
-      'Firebase project configuration (never committed publicly)',
+      'Private repository access (shared selectively during technical interviews)',
+      'Architecture overview available without exposing proprietary logic',
     ],
     cliCommands: [
       {
         label: 'Access note',
         command: '# Source code for CargoLink is intentionally private.',
-        note: 'Reach out via the contact section for a guided walkthrough or architecture review.',
+        note: 'Reach out via the contact section for a high-level architectural discussion.',
       },
     ],
     hygieneNotes: [
-      'Audit Firebase Security Rules and remove any sensitive operational credentials before sharing APKs or public demos.',
-      'Capture real screenshots of all three apps (Cargo Owner, Driver, Admin Dashboard) to replace the architecture preview.',
+      'Source repository remains private with credentials, service accounts, and release keys excluded from public tracking.',
+      'Internal data structures and business workflows are withheld by design to protect startup plans.',
     ],
-    readmeTemplate: `# CargoLink Logistics Marketplace (Private Repository)\n\nMulti-application cargo transportation marketplace connecting cargo owners and drivers via two Android apps and an Admin web dashboard backed by Firebase.\n`,
+    readmeTemplate: `# CargoLink Logistics Marketplace (Private Repository)\n\nMulti-application logistics marketplace pairing two Kotlin Android apps with an operations Web Admin dashboard under role-scoped security rules.\n`,
     embeddable: false,
     embedNote:
-      'CargoLink is a private repository protecting operational workflows and Firebase configuration. Contact Biniyam to request a live walkthrough or review real application screenshots.',
+      'CargoLink is a private repository protecting startup product workflows and security configuration. Contact Biniyam for a high-level architecture walkthrough.',
   },
 
   antcrowd101: {
     architectureType: 'antcrowd',
     scopeMetrics: [
-      { label: 'Backend APIs', value: '11 services' },
-      { label: 'Web Portals', value: '3 React SPAs' },
-      { label: 'Databases', value: '11 Neon DBs' },
-      { label: 'Cloud Cost', value: '$0 / mo tier' },
+      { label: 'Backend APIs', value: '12 services' },
+      { label: 'Web Portals', value: '15 Vercel SPAs' },
+      { label: 'Databases', value: '12 Neon DBs' },
+      { label: 'Mobile App', value: 'AntCrowdResearcher' },
     ],
     methodology: [
-      'Audited all 12 service directories and confirmed 11 active backend APIs (1 Node.js Auth, 4 Go services, 6 Python FastAPI services) plus 3 Vite web frontends (`frontend`, `admin-service`, `code-service-frontend`).',
+      'Engineered 12 active backend APIs (1 Node.js Auth, 5 Go services, 6 Python FastAPI services) paired with 15 deployed Vite/React portals and the Expo/React Native AntCrowdResearcher mobile app.',
       'Mapped local Traefik strip-prefix and keep-prefix rules directly to Vercel edge rewrites so `antcrowd_session` HttpOnly cookies remain first-party (`SameSite=Lax; Secure`).',
-      'Replaced local PostgreSQL with a single free Neon Postgres project hosting 11 logical databases (`sslmode=require`), avoiding Render Postgres 30-day expiry.',
-      'Replaced ephemeral MinIO storage with Cloudflare R2 or Supabase Storage S3 (pre-created `vdp` bucket, `MINIO_USE_SSL=true`), kept Brevo SMTP for transactional auth email, and omitted ClamAV/Juice Shop on 512 MB free instances.',
+      'Provisioned 12 Neon Postgres logical databases with `sslmode=require` alongside bucket-scoped Backblaze B2 S3 storage (`antcrowd-vdp`) and Brevo SMTP transactional email.',
+      'Added CI validation (`.github/workflows/ci.yml`) and documented the cloud architecture inside `docs/CASE_STUDY.md`.',
     ],
     prerequisites: [
       'Git & Docker Compose (for local development)',
-      'Vercel Hobby, Render Free, Neon Free, Brevo Free accounts',
-      'Cloudflare R2 (10 GB free, card required) or Supabase S3 (no card)',
+      'Vercel Hobby, Render Free, Neon Free, Backblaze B2, Brevo Free accounts',
     ],
     cliCommands: [
       {
@@ -103,7 +101,7 @@ export const PROJECT_ENRICHMENTS: Record<string, ProjectEnrichment> = {
       {
         label: 'Start local stack with Docker Compose',
         command: 'docker compose up --build',
-        note: 'Spins up Postgres 16, MinIO, all 11 active APIs, and web portals locally.',
+        note: 'Spins up Postgres, MinIO, backend APIs, and web portals locally.',
       },
       {
         label: 'Generate strong production secrets',
@@ -114,32 +112,32 @@ export const PROJECT_ENRICHMENTS: Record<string, ProjectEnrichment> = {
     deploymentNotes: {
       title: 'Free-Tier Cloud Deployment Architecture',
       summary:
-        'Designed to deploy the full AntCrowd platform at $0/month with zero Firebase dependencies while keeping authentication cookies first-party and TLS enforced end to end.',
+        'Deployed live at $0/month with zero Firebase dependencies while keeping authentication cookies first-party and TLS enforced end to end.',
       tiers: [
         {
           layer: 'Edge & Frontends',
           provider: 'Vercel Hobby',
-          detail: 'Main portal, admin console (/admin/*), and code workspace (/workspace/code/*) with Traefik-parity /api/* rewrites.',
+          detail: '15 deployed SPAs (Main portal, admin console /admin/*, and module/workspace apps) with Traefik-parity /api/* rewrites.',
         },
         {
           layer: 'Backend Services',
           provider: 'Render Free Tier',
-          detail: '11 active APIs: auth-service (Node), vdp/pen/code/trust-center (Go), bug-bounty/ai-redteam/challenge/training/security-trust/grc (FastAPI).',
+          detail: '12 active APIs: auth-service (Node), vdp/pen/pen-researcher/code/trust-center (Go), bug-bounty/ai-redteam/challenge/training/security-trust/grc (FastAPI).',
         },
         {
           layer: 'Relational Database',
           provider: 'Neon Postgres Free',
-          detail: '1 GB permanent free storage, 100 CU-hrs/mo, hosting all 11 logical databases with sslmode=require (no 30-day deletion).',
+          detail: '12 logical databases with sslmode=require TLS enforcement across all Go, Node, and FastAPI services.',
         },
         {
           layer: 'Object Storage',
-          provider: 'Cloudflare R2 / Supabase S3',
-          detail: 'Drop-in MinIO replacement with MINIO_USE_SSL=true and a pre-created vdp bucket (skip MakeBucket on scoped keys).',
+          provider: 'Backblaze B2 S3',
+          detail: 'Private bucket (`antcrowd-vdp`, `MINIO_USE_SSL=true`) with safe MakeBucket skip on bucket-scoped keys.',
         },
         {
           layer: 'Transactional Email',
           provider: 'Brevo SMTP Free',
-          detail: 'Already wired in auth-service via smtp-relay.brevo.com:587 (300 verification emails/day).',
+          detail: 'Wired in auth-service via smtp-relay.brevo.com:587 for verification and notification emails.',
         },
       ],
       hardening: [
@@ -148,48 +146,18 @@ export const PROJECT_ENRICHMENTS: Record<string, ProjectEnrichment> = {
         'Restrict `CORS_ORIGINS` strictly to the deployed Vercel HTTPS origin and point `AUTH_SERVICE_INTROSPECT_URL` to the production auth service.',
       ],
       tradeOff:
-        'Render free instances share 750 hours/month per workspace (512 MB RAM, 15-min idle spin-down, ~50s cold start). Consolidating lightweight services into 2–3 containers or a single gateway prevents exhausting monthly hours during active traffic.',
+        'Render free instances share 750 hours/month per workspace (512 MB RAM, 15-min idle spin-down). Optional heavy containers (ClamAV, Juice Shop) are omitted cleanly on the free tier.',
     },
     hygieneNotes: [
-      'Remove the scratch file `Terminal output.txt` from the repository root (or move relevant excerpts into `docs/`).',
-      'Skip `MakeBucket` on startup in `services/vdp-service/storage/minio.go` when using bucket-scoped R2 or Supabase S3 credentials.',
-      'Add root `render.yaml` and `frontend/vercel.json` templates with production rewrite rules.',
-      'Add GitHub topics (`cybersecurity`, `pentesting`, `bug-bounty`, `docker`, `microservices`) for discoverability.',
+      'Removed tracked binaries and scratch files, added `.github/workflows/ci.yml`, and published `docs/CASE_STUDY.md` with live screenshots.',
+      'Open-source researcher mobile app is published separately at `https://github.com/bini576/AntCrowdResearcher`.',
     ],
     readmeTemplate: `# AntCrowd — Crowdsourced Penetration Testing Platform
 
-Modular security collaboration platform connecting organizations with vetted researchers across vulnerability disclosure (VDP), PTaaS, bug bounty, AI red teaming, trust center, and GRC workflows. Built as a B.Sc. Cyber Security graduation capstone at Bahir Dar University.
+Modular security collaboration platform connecting organizations with vetted researchers across vulnerability disclosure (VDP), PTaaS, bug bounty, AI red teaming, trust center, and GRC workflows. Built equally with Zulkifl Seid and Abela Alemu as our B.Sc. Cyber Security graduation capstone at Bahir Dar University.
 
 **Live App:** https://antcrowd.vercel.app
-
-## Architecture
-
-- \`frontend/\` — Main web portal (React 18 + Vite)
-- \`services/\` — 11 active backend APIs (Node.js, Go, Python FastAPI) + admin & code portals
-- \`shared/\` — Shared types, schemas, and utilities
-- \`infra/\` & \`docker/\` — Traefik routing rules and Postgres multi-DB bootstrap scripts
-- \`docs/\` — Technical specifications and design notes
-- \`demo/\` — Static interactive demonstration hosted via GitHub Pages
-
-## Free-Tier Cloud Topology
-
-- **Frontends & Edge Proxy:** Vercel Hobby (same-origin rewrites mirroring Traefik)
-- **Backend APIs:** Render Free Tier (512 MB RAM · 750 hrs/mo shared pool)
-- **Database:** Neon Postgres Free (11 logical DBs · \`sslmode=require\`)
-- **Object Storage:** Cloudflare R2 / Supabase Storage S3 (pre-created \`vdp\` bucket)
-- **Email:** Brevo SMTP (300/day free)
-
-## Running Locally
-
-\`\`\`bash
-git clone https://github.com/bini576/antcrowd101.git
-cd antcrowd101
-docker compose up --build
-\`\`\`
-
-## Author
-
-Biniyam Ademasu Afework — [GitHub](https://github.com/bini576) · [LinkedIn](https://linkedin.com/in/biniyam-ademasu)
+**Mobile Companion:** https://github.com/bini576/AntCrowdResearcher
 `,
     embeddable: true,
   },
@@ -204,7 +172,7 @@ Biniyam Ademasu Afework — [GitHub](https://github.com/bini576) · [LinkedIn](h
     ],
     methodology: [
       'Prepared labeled normal and malicious network traffic records split cleanly across training and testing datasets.',
-      'Explored feature selection and model classification inside Jupyter notebooks (`IDS_train (2).ipynb` and `tester (2).ipynb`).',
+      'Explored feature selection and model classification inside Jupyter notebooks (`notebooks/ids_train.ipynb` and `notebooks/ids_tester.ipynb`).',
       'Wrapped prediction logic inside `app.py` with Streamlit configuration (`.streamlit/`) for interactive browser-based testing.',
       'Deployed the application live on Streamlit Community Cloud so evaluators can test inference directly without local setup.',
     ],
@@ -226,9 +194,8 @@ Biniyam Ademasu Afework — [GitHub](https://github.com/bini576) · [LinkedIn](h
       },
     ],
     hygieneNotes: [
-      'Rename duplicate browser-download filenames: `Train_data (2).csv` → `data/train_data.csv`, `Test_data (2).csv` → `data/test_data.csv`, `IDS_train (2).ipynb` → `notebooks/ids_train.ipynb`, and `tester (2).ipynb` → `notebooks/model_evaluation.ipynb`.',
-      'Add a confusion matrix, precision/recall/F1 table, and dataset citation directly in `README.md`.',
-      'Update paths inside `app.py` and the notebooks after renaming files.',
+      'Clean `notebooks/ids_train.ipynb`, `data/train_data.csv`, pinned `requirements.txt`, and `tests/test_pipeline.py` added.',
+      'Live interactive Streamlit deployment published at https://bini576-ai-ids.streamlit.app.',
     ],
     readmeTemplate: `# AI-Based Intrusion Detection System
 
@@ -358,14 +325,13 @@ Biniyam Ademasu Afework — [GitHub](https://github.com/bini576) · [LinkedIn](h
       },
       {
         label: 'Compile Java source files',
-        command: 'javac -d bin $(find src -name "*.java")',
-        note: 'Run your main class from bin/ with: java -cp bin <MainClass>',
+        command: 'mkdir -p bin && javac -d bin src/AsymmetricEncryption.java',
+        note: 'Run with: java -cp bin AsymmetricEncryption',
       },
     ],
     hygieneNotes: [
-      'Add a `.gitignore` excluding compiled bytecode (`out/`, `bin/`) and IntelliJ metadata (`MyProject.iml`, `.idea/`).',
-      'Convert `KeyFactorySpi.docx` into Markdown inside `docs/notes.md` so reviewers can read it directly on GitHub without downloading a Word file.',
-      'Mention clearly in the README that textbook RSA file encryption is for educational demonstration (production systems use hybrid RSA+AES-GCM).',
+      'Upgraded transformation to RSA/ECB/OAEPWithSHA-256AndMGF1Padding and added .gitignore excluding compiled bytecode.',
+      'Removed compiled out/ artifacts and IntelliJ metadata from version control.',
     ],
     readmeTemplate: `# RSA Asymmetric File Encryption (Java)
 
@@ -412,7 +378,7 @@ Biniyam Ademasu Afework — [GitHub](https://github.com/bini576) · [LinkedIn](h
     methodology: [
       'Created a safe, awareness-only demonstration contrasting genuine web flows with cloned social-engineering layouts.',
       'Highlighted practical inspection signals: domain mismatches, deceptive redirect patterns, and subtle visual anomalies.',
-      'Scoped all assets (`bit/`, `demo/`) strictly for defensive training sessions without external credential harvesting.',
+      'Removed HTTrack capture artifacts (`bit/`) so only the clean browser awareness simulation remains.',
     ],
     prerequisites: ['Modern web browser', 'Python 3 (optional local static server)'],
     cliCommands: [
@@ -469,10 +435,10 @@ Biniyam Ademasu Afework — [GitHub](https://github.com/bini576) · [LinkedIn](h
     ],
     methodology: [
       'Separated log collection (`main.py`) from authorized inspection (`logdecryptor.py`) to demonstrate confidentiality at rest.',
-      'Encrypted stored output (`log.txt`) with AES symmetric cryptography instead of writing plaintext logs to disk.',
-      'Verified round-trip recovery through explicit passphrase decryption writing output to `decrypted_text.txt`.',
+      'Implemented PBKDF2-HMAC-SHA256 key derivation (`crypto_utils.py`) with per-entry random salts/IVs and environment/prompt passphrase input (no hardcoded keys).',
+      'Verified round-trip encrypt/decrypt and wrong-passphrase rejection in `tests/test_crypto.py`.',
     ],
-    prerequisites: ['Python 3.9+', 'pycryptodome / pynput (per README)'],
+    prerequisites: ['Python 3.9+', 'pycryptodome, pynput'],
     cliCommands: [
       {
         label: 'Clone repository',
@@ -489,9 +455,8 @@ Biniyam Ademasu Afework — [GitHub](https://github.com/bini576) · [LinkedIn](h
       },
     ],
     hygieneNotes: [
-      'Add a `requirements.txt` listing exact Python package versions (`pynput`, `pycryptodome`, etc.).',
-      'Remove runtime output artifacts (`log.txt`, `decrypted_text.txt`) from Git tracking and add them to `.gitignore`.',
-      'Place a prominent authorized-lab ethical disclaimer at the top of `README.md`.',
+      'Added `requirements.txt`, `.gitignore`, `crypto_utils.py`, and `tests/test_crypto.py`.',
+      'Removed tracked runtime output files (`log.txt`, `decrypted_text.txt`) and hardcoded passphrases.',
     ],
     readmeTemplate: `# AES-Encrypted Key Logger Study
 

@@ -41,20 +41,20 @@ export const DEFAULT_PORTFOLIO: PortfolioState = {
       challenge:
         'Security teams often manage vulnerability disclosures, researcher triage, and penetration testing engagements across disconnected spreadsheets and email threads, delaying remediation.',
       solution:
-        'Architected a multi-service platform spanning 11 active backend APIs (Node.js, Go, Python FastAPI) and 3 React/Vite web portals behind same-origin proxy routing, deployed on Vercel, Render, Neon Postgres, Backblaze B2, and Brevo SMTP.',
+        'Architected a multi-service platform spanning 12 active Render backend APIs (Node.js Auth, 5 Go services, 6 Python FastAPI services), 15 Vercel web portals behind same-origin proxy routing, and an Expo/React Native AntCrowdResearcher mobile companion backed by Neon Postgres, Backblaze B2, and Brevo SMTP.',
       outcomes: [
-        'Deployed live at antcrowd.vercel.app with 11 active APIs and 3 React web portals',
+        'Deployed live at antcrowd.vercel.app with 12 active Render APIs, 15 Vercel portals, and mobile researcher companion',
         'Same-origin edge rewrite architecture preserving first-party HttpOnly session cookies',
         'Modular coverage across VDP, PTaaS, bug bounty, AI red teaming, training, trust center, challenges, and code review',
       ],
-      techStack: ['React', 'TypeScript', 'Node.js', 'Go', 'Python', 'PostgreSQL', 'Docker'],
+      techStack: ['React', 'TypeScript', 'React Native', 'Node.js', 'Go', 'Python', 'PostgreSQL', 'Docker'],
       repoUrl: 'https://github.com/bini576/antcrowd101',
       liveDemoUrl: 'https://antcrowd.vercel.app',
-      imageUrl: '/src/assets/images/project_antcrowd_1797699907266.jpg',
-      imageAlt: 'Architectural overview representing modular security platform design',
+      imageUrl: '/assets/projects/antcrowd-home.png',
+      imageAlt: 'AntCrowd Security Platform live homepage showing API Online status',
       featured: true,
       contributionNote:
-        'Group B.Sc. graduation capstone at Bahir Dar University. Individual contributions include platform deployment architecture (Vercel/Render/Neon/B2/Brevo), security configuration audit, documentation, and full-stack integration across core workflows.',
+        'Equal group B.Sc. graduation capstone at Bahir Dar University with Zulkifl Seid and Abela Alemu. Contributions span cloud deployment architecture (Vercel/Render/Neon/Backblaze B2/Brevo), security configuration audits, mobile companion wiring (AntCrowdResearcher), and full-stack service integration.',
     },
     {
       id: 'cargolink',
@@ -63,22 +63,22 @@ export const DEFAULT_PORTFOLIO: PortfolioState = {
       category: 'Platform',
       year: '2026',
       summary:
-        'Multi-app cargo transportation marketplace connecting cargo owners with drivers through two Android applications and a web-based admin dashboard backed by Firebase.',
+        'Private startup-oriented logistics marketplace architecture connecting cargo owners and drivers across two Kotlin Android apps and a web administration portal.',
       challenge:
-        'Coordinating freight loads between shippers and independent drivers manually leads to delayed dispatch, limited visibility, and fragmented operational oversight.',
+        'Coordinating freight workflows across shippers, drivers, and operations staff requires strict role boundaries, dependable state synchronization, and strong client/server access isolation.',
       solution:
-        'Built an integrated three-application ecosystem—Cargo Owner Android app, Driver Android app, and Admin web dashboard—sharing Firebase authentication, real-time database state, and operational management workflows.',
+        'Structured a three-client architecture—Cargo Owner Android app, Driver Android app, and Web Admin portal—backed by role-scoped authentication and database security rules while keeping business logic proprietary.',
       outcomes: [
-        'Three coordinated applications: Cargo Owner Android app, Driver Android app, and Admin web dashboard',
-        'Real-time marketplace coordination powered by Firebase Authentication and cloud data storage',
-        'Source repository intentionally kept private to protect operational credentials and data',
+        'Three coordinated applications: Cargo Owner Android app, Driver Android app, and Web Admin console',
+        'Strict role separation and database security rules guarding operational workflows',
+        'Source code, internal schemas, and proprietary screens intentionally kept private for active startup development',
       ],
-      techStack: ['Android', 'Firebase', 'Web Dashboard', 'Authentication'],
+      techStack: ['Kotlin', 'Jetpack Compose', 'Android', 'Web Admin', 'Authentication'],
       repoUrl: '',
       featured: true,
       isPrivate: true,
       contributionNote:
-        'Source code is kept private by design. No Firebase service-account credentials, API secrets, or internal data are published. Real app screenshots and demo walkthroughs can be shared separately after security review.',
+        'Source code, internal workflows, and product screenshots are intentionally kept private while the platform is evaluated for startup use. High-level architecture details are available during technical interviews.',
     },
     {
       id: 'ai-ids',
@@ -100,8 +100,8 @@ export const DEFAULT_PORTFOLIO: PortfolioState = {
       techStack: ['Python', 'Jupyter Notebook', 'Scikit-learn', 'Streamlit'],
       repoUrl: 'https://github.com/bini576/AI-based-intrusion-detection-System',
       liveDemoUrl: 'https://bini576-ai-ids.streamlit.app',
-      imageUrl: '/src/assets/images/project_ai_ids_1797699906939.jpg',
-      imageAlt: 'Layered smoked glass and slate plates representing traffic classification',
+      imageUrl: '/assets/projects/ai-ids-live.png',
+      imageAlt: 'AI-Based Intrusion Detection System live Streamlit web interface',
       featured: true,
     },
     {
@@ -124,8 +124,8 @@ export const DEFAULT_PORTFOLIO: PortfolioState = {
       techStack: ['Cisco Packet Tracer', 'VLANs', 'ACLs', 'Network Hardening'],
       repoUrl: 'https://github.com/bini576/Secure-compuse-network-design',
       liveDemoUrl: 'https://bini576.github.io/Secure-compuse-network-design/demo/',
-      imageUrl: '/src/assets/images/project_campus_network_1797699906032.jpg',
-      imageAlt: 'Symmetrical modern enterprise data corridor with structured blue cabling',
+      imageUrl: '/assets/projects/campus-network.png',
+      imageAlt: 'Secure Campus Network Design interactive walkthrough',
       featured: true,
     },
     {
@@ -171,8 +171,8 @@ export const DEFAULT_PORTFOLIO: PortfolioState = {
       techStack: ['Java', 'Python', 'RSA', 'AES'],
       repoUrl: 'https://github.com/bini576/AsymmetricEncryption',
       liveDemoUrl: 'https://bini576.github.io/AsymmetricEncryption/demo/',
-      imageUrl: '/src/assets/images/project_cryptography_1797699906206.jpg',
-      imageAlt: 'Interlocking brushed aluminum and dark slate cubes symbolizing cryptography',
+      imageUrl: '/assets/projects/cryptography.png',
+      imageAlt: 'RSA Asymmetric Encryption interactive browser demo',
       featured: false,
     },
     {
@@ -194,6 +194,8 @@ export const DEFAULT_PORTFOLIO: PortfolioState = {
       techStack: ['JavaScript', 'HTML5', 'CSS3', 'Security Awareness'],
       repoUrl: 'https://github.com/bini576/phishing-awaireness-project',
       liveDemoUrl: 'https://bini576.github.io/phishing-awaireness-project/demo/',
+      imageUrl: '/assets/projects/phishing.png',
+      imageAlt: 'Phishing Awareness interactive training walkthrough',
       featured: false,
     },
     {
@@ -215,6 +217,8 @@ export const DEFAULT_PORTFOLIO: PortfolioState = {
       techStack: ['Python', 'AES', 'Endpoint Security'],
       repoUrl: 'https://github.com/bini576/Key-Logger',
       liveDemoUrl: 'https://bini576.github.io/Key-Logger/demo/',
+      imageUrl: '/assets/projects/keylogger.png',
+      imageAlt: 'AES-256 Encryption interactive playground',
       featured: false,
     },
     {
@@ -236,6 +240,8 @@ export const DEFAULT_PORTFOLIO: PortfolioState = {
       techStack: ['C++', 'Data Structures', 'Algorithms'],
       repoUrl: 'https://github.com/bini576/Soldier-Management-System',
       liveDemoUrl: 'https://bini576.github.io/Soldier-Management-System/demo/',
+      imageUrl: '/assets/projects/soldier.png',
+      imageAlt: 'Soldier Management System browser simulation',
       featured: false,
     },
   ],
