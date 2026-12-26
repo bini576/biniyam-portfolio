@@ -3,6 +3,7 @@ import {
   Check,
   Copy,
   ExternalLink,
+  Lock,
   Monitor,
   RefreshCw,
   Smartphone,
@@ -188,6 +189,17 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </div>
               </div>
 
+              {project.contributionNote && (
+                <div className="rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 p-4">
+                  <h3 className="font-display text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-1">
+                    {project.isPrivate ? 'Privacy & Repository Status' : 'Contribution & Scope Note'}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                    {project.contributionNote}
+                  </p>
+                </div>
+              )}
+
               <div>
                 <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white mb-3">
                   System Architecture
@@ -210,6 +222,70 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   ))}
                 </ol>
               </div>
+
+              {enrichment.deploymentNotes && (
+                <div className="pt-5 border-t border-slate-200 dark:border-slate-800 space-y-5">
+                  <div>
+                    <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
+                      {enrichment.deploymentNotes.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                      {enrichment.deploymentNotes.summary}
+                    </p>
+                  </div>
+
+                  <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
+                    <table className="w-full text-left text-xs sm:text-sm border-collapse">
+                      <thead>
+                        <tr className="bg-slate-50 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                          <th className="py-2.5 px-3.5 font-medium">Layer</th>
+                          <th className="py-2.5 px-3.5 font-medium">Service</th>
+                          <th className="py-2.5 px-3.5 font-medium">Configuration</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-200 dark:divide-slate-800 text-slate-600 dark:text-slate-300">
+                        {enrichment.deploymentNotes.tiers.map((tier) => (
+                          <tr key={tier.layer}>
+                            <td className="py-2.5 px-3.5 font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap">
+                              {tier.layer}
+                            </td>
+                            <td className="py-2.5 px-3.5 font-mono text-xs text-[#1D4ED8] dark:text-[#60A5FA] whitespace-nowrap">
+                              {tier.provider}
+                            </td>
+                            <td className="py-2.5 px-3.5 leading-relaxed">
+                              {tier.detail}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <h4 className="font-display text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-2">
+                        Production Hardening
+                      </h4>
+                      <ul className="space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                        {enrichment.deploymentNotes.hardening.map((item, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <span className="font-mono text-[#1D4ED8] dark:text-[#60A5FA] shrink-0">—</span>
+                            <span className="leading-relaxed">{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 p-4">
+                      <h4 className="font-display text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-1.5">
+                        Free-Tier Trade-Off
+                      </h4>
+                      <p className="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                        {enrichment.deploymentNotes.tradeOff}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
 
               {project.outcomes.length > 0 && (
                 <div className="pt-5 border-t border-slate-200 dark:border-slate-800">
@@ -407,15 +483,32 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 <ArrowUpRight className="w-4 h-4" />
               </a>
             )}
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700 rounded-lg transition-colors whitespace-nowrap"
-            >
-              View Repository on GitHub
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
+            {project.isPrivate ? (
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg whitespace-nowrap">
+                  <Lock className="w-4 h-4" />
+                  Private Repository
+                </span>
+                <a
+                  href="#contact"
+                  onClick={onClose}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors whitespace-nowrap"
+                >
+                  Request Walkthrough
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              </div>
+            ) : (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700 rounded-lg transition-colors whitespace-nowrap"
+              >
+                View Repository on GitHub
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            )}
           </div>
         </div>
       </div>

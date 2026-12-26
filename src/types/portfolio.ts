@@ -1,5 +1,6 @@
 export type ArchitectureType =
   | 'antcrowd'
+  | 'cargolink'
   | 'ai-ids'
   | 'campus-network'
   | 'cryptography'
@@ -20,6 +21,20 @@ export interface CliCommand {
   note?: string;
 }
 
+export interface CloudDeploymentTier {
+  layer: string;
+  provider: string;
+  detail: string;
+}
+
+export interface DeploymentNotes {
+  title: string;
+  summary: string;
+  tiers: CloudDeploymentTier[];
+  hardening: string[];
+  tradeOff: string;
+}
+
 export interface ProjectEnrichment {
   architectureType: ArchitectureType;
   scopeMetrics: ScopeMetric[];
@@ -30,6 +45,7 @@ export interface ProjectEnrichment {
   readmeTemplate: string;
   embeddable: boolean;
   embedNote?: string;
+  deploymentNotes?: DeploymentNotes;
 }
 
 export interface ProfileData {
@@ -76,6 +92,8 @@ export interface CuratedProject {
   imageUrl?: string;
   imageAlt?: string;
   featured: boolean;
+  isPrivate?: boolean;
+  contributionNote?: string;
 }
 
 export interface ExperienceItem {
@@ -126,6 +144,7 @@ export interface GitHubRepo {
   has_pages: boolean;
   topics?: string[];
   private?: boolean;
+  languages?: Record<string, number>;
 }
 
 export interface PortfolioState {

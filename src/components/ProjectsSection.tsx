@@ -1,6 +1,8 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Lock } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { getProjectEnrichment } from '../data/projectDetails';
 import type { CuratedProject } from '../types/portfolio';
+import { ArchitectureDiagram } from './ArchitectureDiagram';
 import { ImageWithFallback } from './ImageWithFallback';
 
 interface ProjectsSectionProps {
@@ -35,7 +37,7 @@ export function ProjectsSection({ projects, onSelectProject }: ProjectsSectionPr
               Selected Projects
             </h2>
             <p className="mt-2.5 text-base text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
-              Practical cybersecurity engineering work spanning vulnerability platforms, machine learning intrusion detection, network segmentation, and applied cryptography. Select any project for architecture diagrams, live previews, and setup commands.
+              Practical software and cybersecurity engineering work spanning deployed security platforms, private marketplace architecture, ML intrusion detection, network segmentation, and applied cryptography. Select any project for architecture diagrams, previews, and technical details.
             </p>
           </div>
 
@@ -72,6 +74,7 @@ export function ProjectsSection({ projects, onSelectProject }: ProjectsSectionPr
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {featured.map((project, index) => {
               const isSpotlight = index === 0 && featured.length > 1 && featured.length % 2 === 1;
+              const enrichment = getProjectEnrichment(project);
               return (
                 <article
                   key={project.id}
@@ -82,17 +85,25 @@ export function ProjectsSection({ projects, onSelectProject }: ProjectsSectionPr
                   <button
                     type="button"
                     onClick={() => onSelectProject(project)}
-                    className={`block w-full overflow-hidden bg-slate-100 dark:bg-slate-800 cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1D4ED8] ${
+                    className={`block w-full overflow-hidden bg-slate-50 dark:bg-slate-900 cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1D4ED8] ${
                       isSpotlight ? 'md:col-span-6 aspect-[4/3] md:aspect-auto md:h-full' : 'aspect-[4/3]'
                     }`}
                     aria-label={`Open case study for ${project.title}`}
                   >
-                    <ImageWithFallback
-                      src={project.imageUrl}
-                      alt={project.imageAlt || project.title}
-                      title={project.title}
-                      className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
-                    />
+                    {project.imageUrl ? (
+                      <ImageWithFallback
+                        src={project.imageUrl}
+                        alt={project.imageAlt || project.title}
+                        title={project.title}
+                        className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center p-4">
+                        <div className="w-full pointer-events-none">
+                          <ArchitectureDiagram type={enrichment.architectureType} title={project.title} />
+                        </div>
+                      </div>
+                    )}
                   </button>
 
                   <div className={`flex flex-col flex-1 p-6 ${isSpotlight ? 'md:col-span-6 md:p-8 justify-between' : ''}`}>
@@ -101,6 +112,15 @@ export function ProjectsSection({ projects, onSelectProject }: ProjectsSectionPr
                       <span>{project.category}</span>
                       <span aria-hidden="true">·</span>
                       <span className="font-mono tabular-nums">{project.year}</span>
+                      {project.isPrivate && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400">
+                            <Lock className="w-3 h-3" />
+                            Private Source
+                          </span>
+                        </>
+                      )}
                     </div>
 
                     <button
@@ -143,15 +163,22 @@ export function ProjectsSection({ projects, onSelectProject }: ProjectsSectionPr
                           <ArrowUpRight className="w-3.5 h-3.5" />
                         </a>
                       )}
-                      <a
-                        href={project.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap"
-                      >
-                        Code
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </a>
+                      {project.isPrivate ? (
+                        <span className="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400 text-xs font-medium whitespace-nowrap">
+                          <Lock className="w-3.5 h-3.5" />
+                          Private Repo
+                        </span>
+                      ) : (
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap"
+                        >
+                          Code
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      )}
                     </div>
                   </div>
                 </div>

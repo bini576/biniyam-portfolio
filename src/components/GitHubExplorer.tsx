@@ -15,16 +15,24 @@ interface GitHubExplorerProps {
 type SortOption = 'updated' | 'stars' | 'name';
 
 const LANG_COLORS: Record<string, string> = {
-  JavaScript: 'bg-[#1D4ED8] dark:bg-[#3B82F6]',
+  JavaScript: 'bg-amber-400 dark:bg-amber-400',
   TypeScript: 'bg-[#2563EB] dark:bg-blue-500',
-  Kotlin: 'bg-[#0E7490] dark:bg-cyan-400',
-  Python: 'bg-[#0F172A] dark:bg-slate-200',
-  Java: 'bg-[#3B82F6] dark:bg-blue-400',
-  'C++': 'bg-[#475569] dark:bg-slate-400',
-  'Jupyter Notebook': 'bg-[#64748B] dark:bg-slate-500',
-  HTML: 'bg-[#94A3B8] dark:bg-slate-600',
-  Other: 'bg-[#CBD5E1] dark:bg-slate-700',
+  Go: 'bg-cyan-600 dark:bg-cyan-400',
+  Python: 'bg-emerald-600 dark:bg-emerald-400',
+  Kotlin: 'bg-violet-600 dark:bg-violet-400',
+  Java: 'bg-orange-600 dark:bg-orange-400',
+  'C++': 'bg-rose-600 dark:bg-rose-400',
+  CSS: 'bg-indigo-500 dark:bg-indigo-400',
+  HTML: 'bg-orange-400 dark:bg-orange-300',
+  Dockerfile: 'bg-sky-500 dark:bg-sky-400',
+  Shell: 'bg-teal-600 dark:bg-teal-400',
+  'Jupyter Notebook': 'bg-amber-600 dark:bg-amber-500',
+  PLpgSQL: 'bg-blue-700 dark:bg-blue-300',
+  PHP: 'bg-purple-500 dark:bg-purple-400',
+  Other: 'bg-slate-400 dark:bg-slate-600',
 };
+
+const IGNORED_CHART_LANGS = new Set(['Mako', 'Makefile']);
 
 const CLEAN_TITLES: Record<string, string> = {
   'ye-bet-lij': 'Ye bet lij (የ ቤት ልጅ)',
@@ -32,6 +40,18 @@ const CLEAN_TITLES: Record<string, string> = {
   'phishing-awaireness-project': 'Phishing Awareness Project',
   'AI-based-intrusion-detection-System': 'AI-Based Intrusion Detection System',
 };
+
+function getRepoLanguages(repo: GitHubRepo): string[] {
+  if (repo.languages && Object.keys(repo.languages).length > 0) {
+    return Object.entries(repo.languages)
+      .sort((a, b) => b[1] - a[1])
+      .map(([lang]) => lang);
+  }
+  if (repo.language) {
+    return [repo.language];
+  }
+  return [];
+}
 
 export function GitHubExplorer({
   username,
@@ -52,36 +72,53 @@ export function GitHubExplorer({
     return repos.filter((repo) => showUtilityRepos || !hiddenSet.has(repo.name.toLowerCase()));
   }, [repos, hiddenRepoNames, showUtilityRepos]);
 
-  const languages = useMemo(() => {
-    const set = new Set<string>();
-    for (const r of visibleBase) {
-      set.add(r.language || 'Other');
-    }
-    return ['All', ...Array.from(set).sort((a, b) => a.localeCompare(b))];
-  }, [visibleBase]);
-
   const languageBreakdown = useMemo(() => {
     const counts = new Map<string, number>();
     for (const r of repos) {
-      const lang = r.language || 'Other';
-      counts.set(lang, (counts.get(lang) || 0) + 1);
+      const langs = getRepoLanguages(r).filter((l) => !IGNORED_CHART_LANGS.has(l));
+      if (langs.length === 0) {
+        counts.set('Other', (counts.get('Other') || 0) + 1);
+      } else {
+        for (const lang of langs) {
+          counts.set(lang, (counts.get(lang) || 0) + 1);
+        }
+      }
     }
-    const total = repos.length || 1;
+    const totalMentions = Array.from(counts.values()).reduce((sum, n) => sum + n, 0) || 1;
     return Array.from(counts.entries())
       .map(([language, count]) => ({
         language,
         count,
-        pct: Math.round((count / total) * 100),
+        pct: Math.round((count / totalMentions) * 100),
       }))
-      .sort((a, b) => b.count - a.count);
+      .sort((a, b) => b.count - a.count || a.language.localeCompare(b.language));
   }, [repos]);
+
+  const languages = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const r of visibleBase) {
+      const langs = getRepoLanguages(r).filter((l) => !IGNORED_CHART_LANGS.has(l));
+      if (langs.length === 0) {
+        counts.set('Other', (counts.get('Other') || 0) + 1);
+      } else {
+        for (const lang of langs) {
+          counts.set(lang, (counts.get(lang) || 0) + 1);
+        }
+      }
+    }
+    const sorted = Array.from(counts.entries())
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([lang]) => lang);
+    return ['All', ...sorted];
+  }, [visibleBase]);
 
   const filteredRepos = useMemo(() => {
     const q = query.trim().toLowerCase();
     return visibleBase
       .filter((repo) => {
-        const lang = repo.language || 'Other';
-        if (selectedLanguage !== 'All' && lang !== selectedLanguage) {
+        const repoLangs = getRepoLanguages(repo);
+        const matchLangs = repoLangs.length > 0 ? repoLangs : ['Other'];
+        if (selectedLanguage !== 'All' && !matchLangs.includes(selectedLanguage)) {
           return false;
         }
         if (!q) {
@@ -92,7 +129,7 @@ export function GitHubExplorer({
           repo.name.toLowerCase().includes(q) ||
           cleanTitle.toLowerCase().includes(q) ||
           (repo.description || '').toLowerCase().includes(q) ||
-          lang.toLowerCase().includes(q) ||
+          matchLangs.some((l) => l.toLowerCase().includes(q)) ||
           (repo.topics || []).some((t) => t.toLowerCase().includes(q))
         );
       })
@@ -163,10 +200,15 @@ export function GitHubExplorer({
 
         <div className="mb-8 p-5 bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 rounded-xl">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
-              Language Distribution (Public Repositories)
-            </h3>
-            <span className="text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums">
+            <div>
+              <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
+                Languages Used Across Public Repositories
+              </h3>
+              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                Includes every language detected inside multi-language repositories such as AntCrowd (Go, Python, TypeScript, JavaScript, Dockerfile). Click any language to filter.
+              </p>
+            </div>
+            <span className="text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums shrink-0">
               {repos.length} repositories indexed
             </span>
           </div>
@@ -175,36 +217,48 @@ export function GitHubExplorer({
             {languageBreakdown.map((item) => (
               <div
                 key={item.language}
-                style={{ width: `${Math.max(item.pct, 3)}%` }}
+                style={{ width: `${Math.max(item.pct, 2)}%` }}
                 className={`${LANG_COLORS[item.language] || LANG_COLORS.Other} first:rounded-l-full last:rounded-r-full`}
-                title={`${item.language}: ${item.count}`}
+                title={`${item.language}: ${item.count} ${item.count === 1 ? 'repository' : 'repositories'}`}
               />
             ))}
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-600 dark:text-slate-300">
-            {languageBreakdown.map((item) => (
-              <div key={item.language} className="inline-flex items-center gap-2">
-                <span
-                  className={`w-2.5 h-2.5 rounded-xs ${LANG_COLORS[item.language] || LANG_COLORS.Other}`}
-                  aria-hidden="true"
-                />
-                <span>{item.language}</span>
-                <span className="font-mono text-slate-400 dark:text-slate-500 tabular-nums">{item.count}</span>
-              </div>
-            ))}
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+            {languageBreakdown.map((item) => {
+              const active = selectedLanguage === item.language;
+              return (
+                <button
+                  key={item.language}
+                  type="button"
+                  onClick={() => setSelectedLanguage((prev) => (prev === item.language ? 'All' : item.language))}
+                  className={`inline-flex items-center gap-2 rounded-md px-1.5 py-0.5 transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white font-semibold'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  <span
+                    className={`w-2.5 h-2.5 rounded-xs shrink-0 ${LANG_COLORS[item.language] || LANG_COLORS.Other}`}
+                    aria-hidden="true"
+                  />
+                  <span>{item.language}</span>
+                  <span className="font-mono text-slate-400 dark:text-slate-500 tabular-nums">{item.count}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
-          <div className="flex flex-wrap items-center gap-3 flex-1">
+        <div className="space-y-3 mb-6">
+          <div className="flex flex-wrap items-center gap-3">
             <div className="relative flex-1 min-w-[220px] max-w-sm">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search repositories..."
+                placeholder="Search repositories or languages..."
                 aria-label="Search public GitHub repositories"
                 className="w-full pl-9 pr-3 py-2 text-sm text-slate-900 dark:text-white bg-white dark:bg-[#0F172A] border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] focus:border-transparent placeholder:text-slate-400"
               />
@@ -221,7 +275,7 @@ export function GitHubExplorer({
               <option value="name">Sort: Name (A–Z)</option>
             </select>
 
-            <label className="inline-flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 cursor-pointer select-none whitespace-nowrap">
+            <label className="inline-flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 cursor-pointer select-none whitespace-nowrap ml-auto sm:ml-2">
               <input
                 type="checkbox"
                 checked={showUtilityRepos}
@@ -233,7 +287,7 @@ export function GitHubExplorer({
           </div>
 
           <div
-            className="flex flex-wrap items-center gap-1 p-1 bg-slate-200/60 dark:bg-slate-800/80 rounded-lg self-start lg:self-auto"
+            className="flex items-center gap-1 p-1 bg-slate-200/60 dark:bg-slate-800/80 rounded-lg overflow-x-auto"
             role="tablist"
             aria-label="Filter repositories by language"
           >
@@ -246,7 +300,7 @@ export function GitHubExplorer({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedLanguage(lang)}
-                  className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
                       ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -264,6 +318,9 @@ export function GitHubExplorer({
             <div className="divide-y divide-slate-200 dark:divide-slate-800">
               {filteredRepos.map((repo) => {
                 const displayName = CLEAN_TITLES[repo.name] || repo.name;
+                const allLangs = getRepoLanguages(repo);
+                const visibleLangs = allLangs.slice(0, 4);
+                const extraCount = allLangs.length - visibleLangs.length;
                 return (
                   <div
                     key={repo.id}
@@ -284,8 +341,13 @@ export function GitHubExplorer({
                             {repo.name}
                           </span>
                         )}
-                        <span className="text-xs text-slate-500 dark:text-slate-400">
-                          {repo.language || 'Documentation / Topology'}
+                        <span
+                          className="text-xs text-slate-500 dark:text-slate-400"
+                          title={allLangs.length > 0 ? `Languages: ${allLangs.join(', ')}` : undefined}
+                        >
+                          {visibleLangs.length > 0
+                            ? `${visibleLangs.join(' · ')}${extraCount > 0 ? ` · +${extraCount}` : ''}`
+                            : 'Documentation / Topology'}
                         </span>
                       </div>
                       <p className="mt-1 text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">

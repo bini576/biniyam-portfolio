@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { FALLBACK_PUBLIC_REPOS, KNOWN_DEMO_URLS } from '../data/defaultPortfolio';
+import { FALLBACK_PUBLIC_REPOS, FALLBACK_REPO_LANGUAGES, KNOWN_DEMO_URLS } from '../data/defaultPortfolio';
 import type { GitHubRepo, SyncStatus } from '../types/portfolio';
 
 interface GitHubUserSummary {
@@ -10,14 +10,14 @@ interface GitHubUserSummary {
 }
 
 const DEFAULT_USER_SUMMARY: GitHubUserSummary = {
-  public_repos: 12,
+  public_repos: 13,
   followers: 3,
   following: 4,
   avatar_url: '',
 };
 
-const CACHE_KEY_PREFIX = 'biniyam_portfolio_gh_cache_';
-const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
+const CACHE_KEY_PREFIX = 'biniyam_portfolio_gh_cache_v2_';
+const CACHE_TTL_MS = 30 * 60 * 1000; // 30 minutes to stay well within GitHub unauthenticated rate limits
 
 interface CachedPayload {
   timestamp: number;
@@ -25,8 +25,21 @@ interface CachedPayload {
   user: GitHubUserSummary;
 }
 
+function hydrateFallbackLanguages(repo: GitHubRepo): GitHubRepo {
+  const known = FALLBACK_REPO_LANGUAGES[repo.name];
+  if (known) {
+    return { ...repo, languages: known };
+  }
+  if (repo.language) {
+    return { ...repo, languages: { [repo.language]: 1 } };
+  }
+  return { ...repo, languages: {} };
+}
+
 export function useGitHubRepos(username: string) {
-  const [repos, setRepos] = useState<GitHubRepo[]>(FALLBACK_PUBLIC_REPOS);
+  const [repos, setRepos] = useState<GitHubRepo[]>(() =>
+    FALLBACK_PUBLIC_REPOS.map(hydrateFallbackLanguages)
+  );
   const [userSummary, setUserSummary] = useState<GitHubUserSummary>(DEFAULT_USER_SUMMARY);
   const [status, setStatus] = useState<SyncStatus>('idle');
   const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
@@ -81,12 +94,30 @@ export function useGitHubRepos(username: string) {
         }
 
         const repoData = (await reposRes.json()) as GitHubRepo[];
-        const publicOnly = repoData
+        const publicBase = repoData
           .filter((r) => !r.private)
           .map((r) => ({
             ...r,
             homepage: r.homepage || KNOWN_DEMO_URLS[r.name] || null,
           }));
+
+        const publicOnly = await Promise.all(
+          publicBase.map(async (repo) => {
+            try {
+              const langRes = await fetch(
+                `https://api.github.com/repos/${encodeURIComponent(cleanUser)}/${encodeURIComponent(repo.name)}/languages`,
+                { headers }
+              );
+              if (langRes.ok) {
+                const langMap = (await langRes.json()) as Record<string, number>;
+                return { ...repo, languages: langMap };
+              }
+            } catch {
+              // Fall back to known snapshot or primary language below
+            }
+            return hydrateFallbackLanguages(repo);
+          })
+        );
 
         let nextSummary = DEFAULT_USER_SUMMARY;
         if (userRes.ok) {

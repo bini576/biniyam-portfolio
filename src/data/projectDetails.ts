@@ -41,64 +41,143 @@ export const PROJECT_ENRICHMENTS: Record<string, ProjectEnrichment> = {
       'Ye bet lij is a native offline-first Android application built with Kotlin and Jetpack Compose. Visit the GitHub repository to explore the source code, architecture, and Gradle build instructions.',
   },
 
+  'CargoLink (Private)': {
+    architectureType: 'cargolink',
+    scopeMetrics: [
+      { label: 'Applications', value: '3 apps' },
+      { label: 'Mobile Clients', value: '2 Android apps' },
+      { label: 'Backend', value: 'Firebase' },
+      { label: 'Visibility', value: 'Private repo' },
+    ],
+    methodology: [
+      'Separated the logistics marketplace into three purpose-built applications: Cargo Owner Android app, Driver Android app, and Admin web dashboard.',
+      'Designed shared Firebase authentication and real-time data workflows coordinating load posting, driver matching, and administrative oversight.',
+      'Kept source code private to protect operational logic, client configuration, and data privacy; public walkthrough screenshots and APK release are planned after security rules review.',
+    ],
+    prerequisites: [
+      'Private repository access (by request for technical interviews)',
+      'Android Studio for Cargo Owner & Driver mobile apps',
+      'Firebase project configuration (never committed publicly)',
+    ],
+    cliCommands: [
+      {
+        label: 'Access note',
+        command: '# Source code for CargoLink is intentionally private.',
+        note: 'Reach out via the contact section for a guided walkthrough or architecture review.',
+      },
+    ],
+    hygieneNotes: [
+      'Audit Firebase Security Rules and remove any sensitive operational credentials before sharing APKs or public demos.',
+      'Capture real screenshots of all three apps (Cargo Owner, Driver, Admin Dashboard) to replace the architecture preview.',
+    ],
+    readmeTemplate: `# CargoLink Logistics Marketplace (Private Repository)\n\nMulti-application cargo transportation marketplace connecting cargo owners and drivers via two Android apps and an Admin web dashboard backed by Firebase.\n`,
+    embeddable: false,
+    embedNote:
+      'CargoLink is a private repository protecting operational workflows and Firebase configuration. Contact Biniyam to request a live walkthrough or review real application screenshots.',
+  },
+
   antcrowd101: {
     architectureType: 'antcrowd',
     scopeMetrics: [
-      { label: 'Backend APIs', value: '12 Render Services' },
-      { label: 'Web Frontends', value: '15 Vercel Apps' },
-      { label: 'Persistence', value: 'Neon · B2 · Brevo' },
-      { label: 'Mobile Client', value: 'Expo React Native' },
+      { label: 'Backend APIs', value: '11 services' },
+      { label: 'Web Portals', value: '3 React SPAs' },
+      { label: 'Databases', value: '11 Neon DBs' },
+      { label: 'Cloud Cost', value: '$0 / mo tier' },
     ],
     methodology: [
-      'Defined distinct role boundaries for organizations, triagers, and security researchers covering VDP, PTaaS, bug bounty, AI red teaming, code review, training, and GRC.',
-      'Architected 12 polyglot microservices (Node.js Auth, Go, Python FastAPI) with shared session introspection and isolated Neon Postgres databases.',
-      'Configured same-origin Vercel Edge rewrites so HttpOnly/SameSite session cookies and sub-frontends work seamlessly over HTTPS.',
-      'Connected Backblaze B2 S3 for private evidence storage, Brevo SMTP for 2FA/verification, and the AntCrowdResearcher Expo mobile app.',
+      'Audited all 12 service directories and confirmed 11 active backend APIs (1 Node.js Auth, 4 Go services, 6 Python FastAPI services) plus 3 Vite web frontends (`frontend`, `admin-service`, `code-service-frontend`).',
+      'Mapped local Traefik strip-prefix and keep-prefix rules directly to Vercel edge rewrites so `antcrowd_session` HttpOnly cookies remain first-party (`SameSite=Lax; Secure`).',
+      'Replaced local PostgreSQL with a single free Neon Postgres project hosting 11 logical databases (`sslmode=require`), avoiding Render Postgres 30-day expiry.',
+      'Replaced ephemeral MinIO storage with Cloudflare R2 or Supabase Storage S3 (pre-created `vdp` bucket, `MINIO_USE_SSL=true`), kept Brevo SMTP for transactional auth email, and omitted ClamAV/Juice Shop on 512 MB free instances.',
     ],
-    prerequisites: ['Git', 'Docker & Docker Compose', 'Make (optional)', 'Modern browser for live demo'],
+    prerequisites: [
+      'Git & Docker Compose (for local development)',
+      'Vercel Hobby, Render Free, Neon Free, Brevo Free accounts',
+      'Cloudflare R2 (10 GB free, card required) or Supabase S3 (no card)',
+    ],
     cliCommands: [
       {
         label: 'Clone repository',
         command: 'git clone https://github.com/bini576/antcrowd101.git && cd antcrowd101',
       },
       {
-        label: 'Inspect project structure',
-        command: 'ls -la services frontend infra shared docs',
-        note: 'Verifies modular directories before starting services.',
-      },
-      {
         label: 'Start local stack with Docker Compose',
         command: 'docker compose up --build',
-        note: 'Review docker-compose.yml and .env requirements inside docs/ first.',
+        note: 'Spins up Postgres 16, MinIO, all 11 active APIs, and web portals locally.',
+      },
+      {
+        label: 'Generate strong production secrets',
+        command: 'openssl rand -hex 32',
+        note: 'Run separately for JWT_SECRET, JWT_SECRET_KEY, TWO_FACTOR_ENCRYPTION_SECRET, SECRET_KEY, and INTERNAL_SERVICE_TOKEN.',
       },
     ],
+    deploymentNotes: {
+      title: 'Free-Tier Cloud Deployment Architecture',
+      summary:
+        'Designed to deploy the full AntCrowd platform at $0/month with zero Firebase dependencies while keeping authentication cookies first-party and TLS enforced end to end.',
+      tiers: [
+        {
+          layer: 'Edge & Frontends',
+          provider: 'Vercel Hobby',
+          detail: 'Main portal, admin console (/admin/*), and code workspace (/workspace/code/*) with Traefik-parity /api/* rewrites.',
+        },
+        {
+          layer: 'Backend Services',
+          provider: 'Render Free Tier',
+          detail: '11 active APIs: auth-service (Node), vdp/pen/code/trust-center (Go), bug-bounty/ai-redteam/challenge/training/security-trust/grc (FastAPI).',
+        },
+        {
+          layer: 'Relational Database',
+          provider: 'Neon Postgres Free',
+          detail: '1 GB permanent free storage, 100 CU-hrs/mo, hosting all 11 logical databases with sslmode=require (no 30-day deletion).',
+        },
+        {
+          layer: 'Object Storage',
+          provider: 'Cloudflare R2 / Supabase S3',
+          detail: 'Drop-in MinIO replacement with MINIO_USE_SSL=true and a pre-created vdp bucket (skip MakeBucket on scoped keys).',
+        },
+        {
+          layer: 'Transactional Email',
+          provider: 'Brevo SMTP Free',
+          detail: 'Already wired in auth-service via smtp-relay.brevo.com:587 (300 verification emails/day).',
+        },
+      ],
+      hardening: [
+        'Rotate every dev placeholder (`JWT_SECRET`, `JWT_SECRET_KEY`, `TWO_FACTOR_ENCRYPTION_SECRET`, `SECRET_KEY`, `INTERNAL_SERVICE_TOKEN`, `INITIAL_ADMIN_PASSWORD`).',
+        'Switch all Go/Python database URLs from `sslmode=disable` to `sslmode=require` and set `COOKIE_SECURE=true` with `NODE_ENV=production`.',
+        'Restrict `CORS_ORIGINS` strictly to the deployed Vercel HTTPS origin and point `AUTH_SERVICE_INTROSPECT_URL` to the production auth service.',
+      ],
+      tradeOff:
+        'Render free instances share 750 hours/month per workspace (512 MB RAM, 15-min idle spin-down, ~50s cold start). Consolidating lightweight services into 2–3 containers or a single gateway prevents exhausting monthly hours during active traffic.',
+    },
     hygieneNotes: [
       'Remove the scratch file `Terminal output.txt` from the repository root (or move relevant excerpts into `docs/`).',
-      'Add a concise architecture diagram and screenshot gallery to the top of `README.md`.',
-      'Document exact environment variables required by `services/` inside a `.env.example` file.',
-      'Add GitHub topics (`cybersecurity`, `pentesting`, `bug-bounty`, `docker`) for discoverability.',
+      'Skip `MakeBucket` on startup in `services/vdp-service/storage/minio.go` when using bucket-scoped R2 or Supabase S3 credentials.',
+      'Add root `render.yaml` and `frontend/vercel.json` templates with production rewrite rules.',
+      'Add GitHub topics (`cybersecurity`, `pentesting`, `bug-bounty`, `docker`, `microservices`) for discoverability.',
     ],
     readmeTemplate: `# AntCrowd — Crowdsourced Penetration Testing Platform
 
-Modular security collaboration platform connecting organizations with vetted researchers across vulnerability disclosure (VDP), PTaaS, bug bounty, and AI red teaming workflows. Built as a B.Sc. Cyber Security graduation capstone at Bahir Dar University.
+Modular security collaboration platform connecting organizations with vetted researchers across vulnerability disclosure (VDP), PTaaS, bug bounty, AI red teaming, trust center, and GRC workflows. Built as a B.Sc. Cyber Security graduation capstone at Bahir Dar University.
 
 **Live App:** https://antcrowd.vercel.app
-**Mobile Companion:** https://github.com/bini576/AntCrowdResearcher
 
 ## Architecture
 
-- \`frontend/\` — Web interface for program owners, triagers, and researchers
-- \`services/\` — Core backend domain services
+- \`frontend/\` — Main web portal (React 18 + Vite)
+- \`services/\` — 11 active backend APIs (Node.js, Go, Python FastAPI) + admin & code portals
 - \`shared/\` — Shared types, schemas, and utilities
-- \`infra/\` & \`docker/\` — Container definitions and infrastructure templates
+- \`infra/\` & \`docker/\` — Traefik routing rules and Postgres multi-DB bootstrap scripts
 - \`docs/\` — Technical specifications and design notes
-- \`demo/\` — Interactive walkthrough demonstration
+- \`demo/\` — Static interactive demonstration hosted via GitHub Pages
 
-## Key Capabilities
+## Free-Tier Cloud Topology
 
-- Structured vulnerability disclosure and triage lifecycle
-- Modular support for 8 core security testing services
-- Reproducible container setup with \`docker-compose.yml\` and \`Makefile\`
+- **Frontends & Edge Proxy:** Vercel Hobby (same-origin rewrites mirroring Traefik)
+- **Backend APIs:** Render Free Tier (512 MB RAM · 750 hrs/mo shared pool)
+- **Database:** Neon Postgres Free (11 logical DBs · \`sslmode=require\`)
+- **Object Storage:** Cloudflare R2 / Supabase Storage S3 (pre-created \`vdp\` bucket)
+- **Email:** Brevo SMTP (300/day free)
 
 ## Running Locally
 
