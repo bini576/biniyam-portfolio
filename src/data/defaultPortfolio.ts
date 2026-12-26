@@ -60,19 +60,19 @@ export const DEFAULT_PORTFOLIO: PortfolioState = {
       category: 'Platform',
       year: '2026',
       summary:
-        'Graduation capstone platform connecting organizations with vetted security researchers across eight modular workflows including VDP, PTaaS, bug bounty, and AI red teaming.',
+        'Full-stack polyglot platform connecting organizations with vetted security researchers across VDP, PTaaS, bug bounty, AI red teaming, code review, training, and GRC compliance — plus an Expo React Native mobile companion.',
       challenge:
         'Security teams often manage vulnerability disclosures, researcher triage, and penetration testing engagements across disconnected spreadsheets and email threads, delaying remediation.',
       solution:
-        'Designed a structured, multi-module collaboration platform with clear program scoping, submission lifecycles, triage workflows, and interactive live demo access hosted via GitHub Pages.',
+        'Built and deployed 12 containerized microservices (Go, Node.js, Python FastAPI) on Render backed by Neon Postgres, Backblaze B2 S3, and Brevo SMTP, unified behind a same-origin Vercel Edge proxy across 15 React/Vite frontends.',
       outcomes: [
-        'Covers 8 core security program services inside a single unified architecture',
-        'Includes a working interactive web demonstration for evaluators and stakeholders',
-        'Serves as the flagship B.Sc. Cyber Security capstone deliverable',
+        'Deployed live at antcrowd.vercel.app with 12 active Render microservices and 15 Vercel frontends',
+        'Paired with the AntCrowdResearcher Expo React Native mobile companion app',
+        'Serves as the flagship B.Sc. Cyber Security capstone deliverable built equally with our team',
       ],
-      techStack: ['JavaScript', 'Go', 'Docker', 'Web Security'],
+      techStack: ['React', 'TypeScript', 'Go', 'Python', 'Node.js', 'Docker'],
       repoUrl: 'https://github.com/bini576/antcrowd101',
-      liveDemoUrl: 'https://bini576.github.io/antcrowd101/demo/',
+      liveDemoUrl: 'https://antcrowd.vercel.app',
       imageUrl: '/src/assets/images/project_antcrowd_1797699907266.jpg',
       imageAlt: 'Overhead editorial view of architectural security blueprints and laptop',
       featured: true,
@@ -396,7 +396,7 @@ export const FALLBACK_PUBLIC_REPOS: GitHubRepo[] = [
     description:
       'AntCrowd - Enterprise Crowdsourced Penetration Testing & Security Collaboration Platform (Graduation Capstone Project)',
     html_url: 'https://github.com/bini576/antcrowd101',
-    homepage: 'https://bini576.github.io/antcrowd101/demo/',
+    homepage: 'https://antcrowd.vercel.app',
     language: 'JavaScript',
     stargazers_count: 0,
     forks_count: 0,
@@ -577,7 +577,7 @@ export const FALLBACK_PUBLIC_REPOS: GitHubRepo[] = [
 ];
 
 export const KNOWN_DEMO_URLS: Record<string, string> = {
-  antcrowd101: 'https://bini576.github.io/antcrowd101/demo/',
+  antcrowd101: 'https://antcrowd.vercel.app',
   'AI-based-intrusion-detection-System': 'https://bini576-ai-ids.streamlit.app',
   'Secure-compuse-network-design': 'https://bini576.github.io/Secure-compuse-network-design/demo/',
   'phishing-awaireness-project': 'https://bini576.github.io/phishing-awaireness-project/demo/',

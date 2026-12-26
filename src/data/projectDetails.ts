@@ -44,16 +44,16 @@ export const PROJECT_ENRICHMENTS: Record<string, ProjectEnrichment> = {
   antcrowd101: {
     architectureType: 'antcrowd',
     scopeMetrics: [
-      { label: 'Core Modules', value: '8 services' },
-      { label: 'Deployment', value: 'Docker Compose' },
-      { label: 'Entry Files', value: 'Makefile · docs/' },
-      { label: 'Deliverable', value: 'B.Sc. Capstone' },
+      { label: 'Backend APIs', value: '12 Render Services' },
+      { label: 'Web Frontends', value: '15 Vercel Apps' },
+      { label: 'Persistence', value: 'Neon · B2 · Brevo' },
+      { label: 'Mobile Client', value: 'Expo React Native' },
     ],
     methodology: [
-      'Defined distinct role boundaries for organizations, triagers, and security researchers covering VDP, PTaaS, bug bounty, and AI red teaming.',
-      'Separated frontend presentation (`frontend/`), backend modules (`services/`), shared contracts (`shared/`), and deployment configs (`infra/`, `docker/`).',
-      'Containerized service orchestration via `docker-compose.yml` and simplified repeatable tasks using a top-level `Makefile`.',
-      'Published an interactive browser walkthrough inside `demo/` so reviewers can evaluate workflows without running containers locally.',
+      'Defined distinct role boundaries for organizations, triagers, and security researchers covering VDP, PTaaS, bug bounty, AI red teaming, code review, training, and GRC.',
+      'Architected 12 polyglot microservices (Node.js Auth, Go, Python FastAPI) with shared session introspection and isolated Neon Postgres databases.',
+      'Configured same-origin Vercel Edge rewrites so HttpOnly/SameSite session cookies and sub-frontends work seamlessly over HTTPS.',
+      'Connected Backblaze B2 S3 for private evidence storage, Brevo SMTP for 2FA/verification, and the AntCrowdResearcher Expo mobile app.',
     ],
     prerequisites: ['Git', 'Docker & Docker Compose', 'Make (optional)', 'Modern browser for live demo'],
     cliCommands: [
@@ -82,7 +82,8 @@ export const PROJECT_ENRICHMENTS: Record<string, ProjectEnrichment> = {
 
 Modular security collaboration platform connecting organizations with vetted researchers across vulnerability disclosure (VDP), PTaaS, bug bounty, and AI red teaming workflows. Built as a B.Sc. Cyber Security graduation capstone at Bahir Dar University.
 
-**Live Demo:** https://bini576.github.io/antcrowd101/demo/
+**Live App:** https://antcrowd.vercel.app
+**Mobile Companion:** https://github.com/bini576/AntCrowdResearcher
 
 ## Architecture
 
@@ -91,7 +92,7 @@ Modular security collaboration platform connecting organizations with vetted res
 - \`shared/\` — Shared types, schemas, and utilities
 - \`infra/\` & \`docker/\` — Container definitions and infrastructure templates
 - \`docs/\` — Technical specifications and design notes
-- \`demo/\` — Static interactive demonstration hosted via GitHub Pages
+- \`demo/\` — Interactive walkthrough demonstration
 
 ## Key Capabilities
 

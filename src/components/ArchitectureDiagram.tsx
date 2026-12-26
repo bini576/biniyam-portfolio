@@ -43,14 +43,14 @@ const DIAGRAMS: Record<ArchitectureType, { viewBox: string; caption: string; nod
   },
   antcrowd: {
     viewBox: '0 0 720 220',
-    caption: 'Modular crowdsourced penetration testing architecture (frontend, services, shared contracts, and Docker stack).',
+    caption: 'Live production architecture: Vercel Edge same-origin proxy routing to 12 Render microservices, Neon Postgres, Backblaze B2, and Brevo SMTP.',
     nodes: [
-      { x: 20, y: 74, w: 132, h: 72, label: 'Organizations', sub: 'Scope & Policies' },
-      { x: 196, y: 24, w: 148, h: 64, label: 'Frontend Portal', sub: 'frontend/ UI', accent: true },
-      { x: 196, y: 132, w: 148, h: 64, label: 'Researchers', sub: 'VDP & Bug Bounty' },
-      { x: 392, y: 54, w: 152, h: 112, label: 'Core Services', sub: '8 Modules · services/', accent: true },
-      { x: 584, y: 28, w: 116, h: 64, label: 'Shared Layer', sub: 'shared/ Schemas' },
-      { x: 584, y: 128, w: 116, h: 64, label: 'Infrastructure', sub: 'Docker Compose' },
+      { x: 20, y: 74, w: 132, h: 72, label: 'Web & Mobile', sub: 'Vercel + Expo' },
+      { x: 196, y: 24, w: 148, h: 64, label: 'Vercel Edge', sub: 'Same-Origin Proxy', accent: true },
+      { x: 196, y: 132, w: 148, h: 64, label: 'Auth + 2FA', sub: 'Node.js & Brevo' },
+      { x: 392, y: 54, w: 152, h: 112, label: 'Render APIs', sub: '12 Docker Services', accent: true },
+      { x: 584, y: 28, w: 116, h: 64, label: 'Neon Postgres', sub: '11 Isolated DBs' },
+      { x: 584, y: 128, w: 116, h: 64, label: 'Backblaze B2', sub: 'Private S3 Bucket' },
     ],
     edges: [
       { from: [152, 100], to: [196, 56] },
